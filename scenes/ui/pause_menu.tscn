@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dp0ijvcc4eipv"]
 
-[ext_resource type="Script" uid="uid://cnpu1u1wl1qnx" path="res://scripts/ui/pause_menu.gd" id="1_qo2fb"]
+[ext_resource type="Script" uid="uid://cnpu1u1wl1qnx" path="res://Scripts/UI/pause_menu.gd" id="1_qo2fb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_42rxj"]
 bg_color = Color(0.16470589, 0.16470589, 0.16470589, 1)
@@ -18,14 +18,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="Panel" parent="RootContainer" unique_id=1402814104]
-theme_type_variation = &"PauseMenuBackground"
+[node name="ColorRect" type="ColorRect" parent="RootContainer" unique_id=1402814104]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0.14044744, 0.14044744, 0.14044744, 0.6901961)
 
 [node name="CenterContainer" type="CenterContainer" parent="RootContainer" unique_id=2123976725]
 layout_mode = 1

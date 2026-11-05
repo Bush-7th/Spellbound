@@ -252,7 +252,8 @@ size = Vector2(179, 93)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jqyxr"]
 size = Vector2(290, 174.5)
 
-[node name="Node2D" type="Node2D" unique_id=2140684806]
+[node name="Game" type="Node2D" unique_id=2140684806]
+position = Vector2(137, 396)
 
 [node name="DamageZone" type="Area2D" parent="." unique_id=1652406730]
 script = ExtResource("1_6gkyh")

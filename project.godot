@@ -24,6 +24,7 @@ PauseManager="*res://autoload/pause_manager.gd"
 [autoload]
 
 SettingsManager="*uid://dci25i3fgyab6"
+PauseManager="*uid://bvjb5jnqyt0jk"
 
 [display]
 
