@@ -1,0 +1,33 @@
+[gd_resource type="TileSet" format=3 uid="uid://pbo42h6wy744"]
+
+[ext_resource type="Texture2D" uid="uid://pyer6h7duubq" path="res://assets/Tileset/camp_tileset.png" id="1_5m02k"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ulr2g"]
+texture = ExtResource("1_5m02k")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_ulr2g")
