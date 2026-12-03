@@ -5,20 +5,13 @@ extends Camera2D
 @export var default_director: CameraDirector
 
 @export_group("Следование")
-@export var follow_speed: float = 8.0
-@export var vertical_follow_speed: float = 5.0
+@export var follow_speed: float = 16.0
+@export var vertical_follow_speed: float = 10.0
 @export var vertical_offset: float = -30.0
 
-@export_group("Мёртвая зона")
-# Игрок может двигаться внутри этого прямоугольника, не двигая камеру
-@export var dead_zone_size: Vector2 = Vector2(70.0, 110.0)
-
-@export_group("Взгляд вперёд")
-@export var look_ahead_distance: float = 70.0
-@export var look_ahead_speed: float = 4.0
-# По оси X: доля от максимальной скорости (0..1)
-# По оси Y: доля look_ahead_distance (0..1)
-@export var look_ahead_curve: Curve
+@export_group("Зона перетягивания")
+# Камера меняет цель, когда игрок выходит за край зоны.
+@export var dead_zone_size: Vector2 = Vector2(96.0, 110.0)
 
 @export_group("Взгляд вниз при падении")
 @export var fall_look_distance: float = 60.0
@@ -30,7 +23,7 @@ extends Camera2D
 @export var focus_blend_time: float = 0.8
 
 var _anchor: Vector2 = Vector2.ZERO
-var _look_ahead: float = 0.0
+var _camera_velocity: Vector2 = Vector2.ZERO
 var _look_down: float = 0.0
 
 var _focus_target: Node2D = null
@@ -41,7 +34,6 @@ var _desired_focus_weight: float = 0.0
 var _active_director: CameraDirector = null
 var _director_requests: Dictionary = {}
 
-var _transition_offset: Vector2 = Vector2.ZERO
 var _transition_elapsed: float = 0.0
 var _transitioning: bool = false
 var _initialized: bool = false
@@ -80,8 +72,7 @@ func _process(delta: float) -> void:
 		_anchor = anchor_target
 
 	_update_dead_zone(anchor_target)
-	_update_look_ahead(delta)
-	_update_look_down(delta)
+	_update_look_down(player.get_real_velocity().y, delta)
 	_update_focus(delta)
 
 	var director: CameraDirector = _select_director()
@@ -94,12 +85,11 @@ func _process(delta: float) -> void:
 		return
 
 	if director != _active_director:
-		_begin_transition(director, goal)
+		_active_director = director
+		_transition_elapsed = 0.0
+		_transitioning = true
 
-	if _transitioning:
-		_update_transition(goal, delta)
-	else:
-		_follow(goal, delta)
+	_follow(goal, delta)
 
 
 func _smoothing(speed: float, delta: float) -> float:
@@ -112,7 +102,7 @@ func _smootherstep(t: float) -> float:
 
 
 func _get_goal(director: CameraDirector) -> Vector2:
-	var base: Vector2 = _anchor + Vector2(_look_ahead, _look_down)
+	var base: Vector2 = _anchor + Vector2(0.0, _look_down)
 	base = _constrain_position(base, director)
 
 	# Фокус смешивается с уже ограниченной позицией
@@ -131,77 +121,28 @@ func _update_dead_zone(target: Vector2) -> void:
 	_anchor.y += difference.y - clampf(difference.y, -half.y, half.y)
 
 
-func _begin_transition(director: CameraDirector, goal: Vector2) -> void:
-	_active_director = director
-	_transition_offset = global_position - goal
-	_transition_elapsed = 0.0
-	_transitioning = true
-
-
-func _update_transition(goal: Vector2, delta: float) -> void:
-	_transition_elapsed += delta
-
-	var duration: float = maxf(transition_duration, 0.001)
-	var progress: float = clampf(_transition_elapsed / duration, 0.0, 1.0)
-	var eased: float = _smootherstep(progress)
-
-	global_position = goal + _transition_offset * (1.0 - eased)
-
-	if progress >= 1.0:
-		_transitioning = false
-		global_position = goal
-
-
 func _follow(goal: Vector2, delta: float) -> void:
-	global_position = Vector2(
-		lerpf(global_position.x, goal.x, _smoothing(follow_speed, delta)),
-		lerpf(
-			global_position.y,
-			goal.y,
-			_smoothing(vertical_follow_speed, delta)
-		)
-	)
+	var response := Vector2(follow_speed, vertical_follow_speed)
+	if _transitioning:
+		var duration: float = maxf(transition_duration, 0.001)
+		_transition_elapsed += delta
+		var progress: float = _transition_elapsed / duration
+		var transition_response: Vector2 = Vector2.ONE * (6.0 / duration)
+		response = transition_response.lerp(response, smoothstep(0.65, 1.0, progress))
+		_transitioning = progress < 1.0
+
+	# Критическое демпфирование сохраняет текущую скорость при смене цели.
+	var displacement: Vector2 = global_position - goal
+	var impulse: Vector2 = (_camera_velocity + displacement * response) * delta
+	var damping := Vector2(exp(-response.x * delta), exp(-response.y * delta))
+	_camera_velocity = (_camera_velocity - impulse * response) * damping
+	global_position = goal + (displacement + impulse) * damping
 
 
-func _update_look_ahead(delta: float) -> void:
-	var target: float = (
-		player.facing_direction
-		* look_ahead_distance
-		* _get_look_ahead_factor()
-	)
-
-	_look_ahead = lerpf(
-		_look_ahead,
-		target,
-		_smoothing(look_ahead_speed, delta)
-	)
-
-
-func _get_look_ahead_factor() -> float:
-	if look_ahead_curve == null:
-		return 1.0
-
-	var max_speed: float = maxf(player.move_speed, 1.0)
-	var speed_ratio: float = clampf(
-		absf(player.velocity.x) / max_speed,
-		0.0,
-		1.0
-	)
-
-	return look_ahead_curve.sample_baked(speed_ratio)
-
-
-func _update_look_down(delta: float) -> void:
-	var target: float = 0.0
-
-	if player.velocity.y > fall_speed_threshold:
-		target = fall_look_distance
-
-	_look_down = lerpf(
-		_look_down,
-		target,
-		_smoothing(fall_look_speed, delta)
-	)
+func _update_look_down(velocity_y: float, delta: float) -> void:
+	var threshold: float = maxf(fall_speed_threshold, 1.0)
+	var fall_weight: float = smoothstep(threshold, threshold * 1.6, velocity_y)
+	_look_down = lerpf(_look_down, fall_look_distance * fall_weight, _smoothing(fall_look_speed, delta))
 
 
 func _update_focus(delta: float) -> void:
