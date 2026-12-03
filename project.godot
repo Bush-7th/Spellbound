@@ -21,11 +21,6 @@ SceneClock="*uid://b5pj8cwrksney"
 SettingsManager="*res://autoload/settings_manager.gd"
 PauseManager="*res://autoload/pause_manager.gd"
 
-[autoload]
-
-SettingsManager="*uid://dci25i3fgyab6"
-PauseManager="*uid://bvjb5jnqyt0jk"
-
 [display]
 
 window/stretch/mode="canvas_items"
