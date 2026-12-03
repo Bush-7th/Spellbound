@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://scqu6jq6yk30"]
 
 [ext_resource type="Texture2D" uid="uid://8hk063n0jno0" path="res://assets/tileset/tileset.png" id="1_8sswb"]
-[ext_resource type="Script" uid="uid://pmtor5j4g6wi" path="res://Scripts/character/character.gd" id="2_mniji"]
+[ext_resource type="Script" uid="uid://pmtor5j4g6wi" path="res://scripts/character/character.gd" id="2_mniji"]
 [ext_resource type="Texture2D" uid="uid://vs52ocjih14n" path="res://assets/tileset/specific_tiles.png" id="2_ntng0"]
-[ext_resource type="Script" uid="uid://ct3x27q56e2mk" path="res://Scripts/character/player_character.gd" id="3_mniji"]
+[ext_resource type="Script" uid="uid://ct3x27q56e2mk" path="res://scripts/character/player_character.gd" id="3_mniji"]
 [ext_resource type="Texture2D" uid="uid://cn0it45116sie" path="res://assets/character/vadimfall.png" id="4_8sswb"]
 [ext_resource type="Texture2D" uid="uid://cbogv5urnwaxy" path="res://assets/character/vadim.png" id="4_mniji"]
 [ext_resource type="Texture2D" uid="uid://d1n7pgunep00m" path="res://assets/character/vadimhit.png" id="7_riqgy"]

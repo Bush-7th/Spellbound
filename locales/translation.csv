@@ -17,3 +17,7 @@ LEFT,Left,Влево
 JUMP,Jump,Прыжок
 DASH,Dash,Рывок
 DODGE,Dodge,Уворот
+CONTINUE,Continue,Продолжить
+PAUSE,Pause,Пауза
+MAINMENU,Main Menu,Главное меню
+MAXFPS, Max FPS,Максимальный FPS

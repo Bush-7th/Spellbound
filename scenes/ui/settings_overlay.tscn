@@ -1,20 +1,6 @@
 [gd_scene format=3 uid="uid://bj6fg8wg0nd4p"]
 
-[ext_resource type="Script" uid="uid://cgayvny71pw3r" path="res://Scripts/UI/SettingsUI.gd" id="1_ip750"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4cc1k"]
-content_margin_left = 20.0
-content_margin_top = 20.0
-content_margin_right = 20.0
-content_margin_bottom = 20.0
-bg_color = Color(0.16470589, 0.16470589, 0.16470589, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-corner_detail = 10
-expand_margin_left = 2.0
-expand_margin_right = 2.0
+[ext_resource type="Script" uid="uid://cgayvny71pw3r" path="res://scripts/ui/settings_ui.gd" id="1_ip750"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mkjml"]
 bg_color = Color(0.2901961, 0.2901961, 0.2901961, 1)
@@ -39,69 +25,22 @@ corner_radius_bottom_left = 5
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6ayon"]
 bg_color = Color(0, 0.47058824, 0.83137256, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bh7yn"]
-
 [sub_resource type="ButtonGroup" id="ButtonGroup_3nedy"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_irifd"]
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_1hx44"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_40xck"]
-bg_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vyyf8"]
-bg_color = Color(0.20392157, 0.20392157, 0.20392157, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trp6x"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(1, 0, 0.49803922, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lwwn0"]
-bg_color = Color(1, 0.3019608, 0.6509804, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3nr86"]
-bg_color = Color(1, 0.3019608, 0.6509804, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
 [node name="SettingsOverlay" type="CanvasLayer" unique_id=1676579697]
-process_mode = 2
+process_mode = 3
 script = ExtResource("1_ip750")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1975890539]
+[node name="ColorRect" type="Panel" parent="." unique_id=1975890539]
+theme_type_variation = &"MenuOverlayBackground"
 unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.14044744, 0.14044744, 0.14044744, 0.6901961)
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=2061942738]
 anchors_preset = 15
@@ -111,9 +50,9 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=2060585430]
+theme_type_variation = &"SettingsPanel"
 custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_4cc1k")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=1179240055]
 layout_mode = 2
@@ -178,19 +117,19 @@ theme_override_constants/separation = 27
 alignment = 1
 
 [node name="EN_Button" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=1512334562]
+theme_type_variation = &"LanguageButtonInactive"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
-theme_override_styles/hover = SubResource("StyleBoxFlat_bh7yn")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_3nedy")
 text = "EN"
 
 [node name="RU_Button" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=1212073627]
+theme_type_variation = &"LanguageButtonInactive"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
-theme_override_styles/hover = SubResource("StyleBoxFlat_irifd")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_1hx44")
 text = "RU"
@@ -208,13 +147,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="VSync_CheckBox" type="CheckBox" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContVsync" unique_id=2090550784]
+theme_type_variation = &"SettingsCheckBox"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
-theme_override_font_sizes/font_size = 18
 
 [node name="VBoxContMaxFPS" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=95421958]
 layout_mode = 2
@@ -228,13 +166,14 @@ text = "MAXFPS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="OptionButton" type="OptionButton" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContMaxFPS" unique_id=1028773522]
+[node name="Fps_OptionButton" type="OptionButton" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContMaxFPS" unique_id=1028773522]
+theme_type_variation = &"FrameRateButton"
+unique_name_in_owner = true
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_styles/normal = SubResource("StyleBoxFlat_40xck")
-theme_override_styles/hover = SubResource("StyleBoxFlat_vyyf8")
+alignment = 1
 item_count = 4
 popup/item_0/text = "30 fps"
 popup/item_0/id = 0
@@ -257,24 +196,20 @@ text = "FULLSCREEN"
 horizontal_alignment = 1
 
 [node name="FullScreen_CheckBox" type="CheckBox" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContFullScreen" unique_id=674498112]
+theme_type_variation = &"SettingsCheckBox"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
-theme_override_font_sizes/font_size = 16
 
 [node name="KeyBinds_Button" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1159076916]
+theme_type_variation = &"SettingsActionButton"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_trp6x")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_lwwn0")
-theme_override_styles/hover = SubResource("StyleBoxFlat_3nr86")
 text = "KEYBINDS"
 
 [node name="HSeparator2" type="HSeparator" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1728555742]
@@ -288,23 +223,25 @@ size_flags_horizontal = 4
 theme_override_constants/separation = 43
 
 [node name="Back_Button" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=719343834]
+theme_type_variation = &"SettingsActionButton"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_trp6x")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_lwwn0")
-theme_override_styles/hover = SubResource("StyleBoxFlat_3nr86")
 text = "BACK"
 
 [node name="Apply_Button" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1614757562]
+theme_type_variation = &"SettingsActionButton"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_trp6x")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_lwwn0")
-theme_override_styles/hover = SubResource("StyleBoxFlat_3nr86")
 text = "APPLY"
 
 [connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/Back_Button" to="." method="_on_back_button_pressed"]
+[connection signal="value_changed" from="CenterContainer/PanelContainer/VBoxContainer/VBoxContVolume/Volume_HSlider" to="." method="_on_volume_slider_value_changed"]
+[connection signal="item_selected" from="CenterContainer/PanelContainer/VBoxContainer/VBoxContMaxFPS/Fps_OptionButton" to="." method="_on_fps_option_selected"]
+[connection signal="toggled" from="CenterContainer/PanelContainer/VBoxContainer/VBoxContVsync/VSync_CheckBox" to="." method="_on_vsync_checkbox_toggled"]
+[connection signal="toggled" from="CenterContainer/PanelContainer/VBoxContainer/VBoxContFullScreen/FullScreen_CheckBox" to="." method="_on_fullscreen_checkbox_toggled"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/Apply_Button" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/KeyBinds_Button" to="." method="_on_key_binds_button_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/HBoxContainer/EN_Button" to="." method="_on_language_pressed" binds= ["en"]]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/HBoxContainer/RU_Button" to="." method="_on_language_pressed" binds= ["ru"]]
