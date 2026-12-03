@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://ih57sh7xp7ye" path="res://scenes/debug/button.gd" id="1_58mc2"]
 [ext_resource type="Script" uid="uid://dt7uyftgy0xnl" path="res://scripts/sfx/sfx_player.gd" id="2_374f4"]
+[ext_resource type="Script" uid="uid://b58g5txckx3c5" path="res://scripts/sfx/sfx_2d_player.gd" id="3_374f4"]
 
-[node name="Control" type="Control" unique_id=1500910994]
+[node name="AudioTestButton" type="Control" unique_id=1500910994]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -21,5 +22,9 @@ script = ExtResource("1_58mc2")
 [node name="SfxPlayer" type="AudioStreamPlayer" parent="Button" unique_id=2123562500]
 script = ExtResource("2_374f4")
 metadata/_custom_type_script = "uid://dt7uyftgy0xnl"
+
+[node name="Sfx2DPlayer" type="Node" parent="Button" unique_id=1590384107]
+script = ExtResource("3_374f4")
+metadata/_custom_type_script = "uid://b58g5txckx3c5"
 
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

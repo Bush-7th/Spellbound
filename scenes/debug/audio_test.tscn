@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://rfayplamoh7x"]
+
+[ext_resource type="Script" uid="uid://cqt5t64h2x8ln" path="res://scenes/debug/audio_test.gd" id="1_ke1hx"]
+[ext_resource type="Script" uid="uid://b58g5txckx3c5" path="res://scripts/sfx/sfx_2d_player.gd" id="2_nyg16"]
+[ext_resource type="Texture2D" uid="uid://c4fonxi2sxc4n" path="res://icon.svg" id="3_ooqah"]
+
+[node name="AudioTest2D" type="Node2D" unique_id=1609280717]
+script = ExtResource("1_ke1hx")
+
+[node name="Sfx2DPlayer" type="Node" parent="." unique_id=1112537859]
+script = ExtResource("2_nyg16")
+metadata/_custom_type_script = "uid://b58g5txckx3c5"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1892158081]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1980307979]
+texture = ExtResource("3_ooqah")
