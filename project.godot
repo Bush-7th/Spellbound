@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Spellbound"
-run/main_scene="res://scenes/debug/control.tscn"
+config/name="SpellBound"
+run/main_scene="res://scenes/ui/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://assets/character/icon.svg"
 
@@ -21,13 +21,17 @@ SceneClock="*uid://b5pj8cwrksney"
 
 [autoload]
 
-SettingsManager="*uid://dci25i3fgyab6"
-PauseManager="*uid://bvjb5jnqyt0jk"
+SettingsManager="*res://autoload/settings_manager.gd"
+PauseManager="*res://autoload/pause_manager.gd"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom="res://scripts/ui/styles/global_themes.tres"
 
 [input]
 
@@ -64,7 +68,7 @@ pause_menu={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://Locales/translation.en.translation", "res://Locales/translation.ru.translation")
+locale/translations=PackedStringArray("res://locales/translation.en.translation", "res://locales/translation.ru.translation")
 
 [physics]
 
