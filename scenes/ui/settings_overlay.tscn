@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bj6fg8wg0nd4p"]
 
-[ext_resource type="Script" uid="uid://cgayvny71pw3r" path="res://Scripts/UI/SettingsUI.gd" id="1_ip750"]
+[ext_resource type="Script" uid="uid://cgayvny71pw3r" path="res://scripts/ui/settings_ui.gd" id="1_ip750"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4cc1k"]
 content_margin_left = 20.0
@@ -91,7 +91,7 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
 [node name="SettingsOverlay" type="CanvasLayer" unique_id=1676579697]
-process_mode = 2
+process_mode = 3
 script = ExtResource("1_ip750")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1975890539]
@@ -228,7 +228,8 @@ text = "MAXFPS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="OptionButton" type="OptionButton" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContMaxFPS" unique_id=1028773522]
+[node name="Fps_OptionButton" type="OptionButton" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContMaxFPS" unique_id=1028773522]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -307,4 +308,12 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_lwwn0")
 theme_override_styles/hover = SubResource("StyleBoxFlat_3nr86")
 text = "APPLY"
 
+[connection signal="value_changed" from="CenterContainer/PanelContainer/VBoxContainer/VBoxContVolume/Volume_HSlider" to="." method="_on_volume_slider_value_changed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/HBoxContainer/EN_Button" to="." method="_on_language_pressed" binds= ["en"]]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/HBoxContainer/RU_Button" to="." method="_on_language_pressed" binds= ["ru"]]
+[connection signal="toggled" from="CenterContainer/PanelContainer/VBoxContainer/VBoxContVsync/VSync_CheckBox" to="." method="_on_vsync_checkbox_toggled"]
+[connection signal="item_selected" from="CenterContainer/PanelContainer/VBoxContainer/VBoxContMaxFPS/Fps_OptionButton" to="." method="_on_fps_option_selected"]
+[connection signal="toggled" from="CenterContainer/PanelContainer/VBoxContainer/VBoxContFullScreen/FullScreen_CheckBox" to="." method="_on_fullscreen_checkbox_toggled"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/KeyBinds_Button" to="." method="_on_key_binds_button_pressed"]
 [connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/Back_Button" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/Apply_Button" to="." method="_on_save_pressed"]

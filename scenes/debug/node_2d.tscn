@@ -124,10 +124,9 @@ texture = ExtResource("4_q43sy")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_obgla"]
 texture = ExtResource("4_q43sy")
-separation = Vector2i(1, 0)
+2:0/0 = 0
 0:0/0 = 0
 1:0/0 = 0
-2:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_va7cj"]
 physics_layer_0/collision_layer = 1

@@ -34,7 +34,7 @@ func open_pause_menu() -> void:
 		get_tree().root.add_child(pause_menu)
 	pause_menu.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	pause_menu.show()
-	pause_menu.focus_resume_button()
+	#pause_menu.focus_resume_button()
 
 
 func close_pause_menu() -> void:

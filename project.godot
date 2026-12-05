@@ -58,6 +58,10 @@ dodge={
 ]
 }
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://locales/translation.en.translation", "res://locales/translation.ru.translation")
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

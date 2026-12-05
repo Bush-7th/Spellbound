@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://dp0ijvcc4eipv"]
 
-[ext_resource type="Script" uid="uid://cnpu1u1wl1qnx" path="res://Scripts/UI/pause_menu.gd" id="1_qo2fb"]
+[ext_resource type="Script" uid="uid://bdlplyge2llac" path="res://Scripts/ui/pause_menu.gd" id="1_6tw0m"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_42rxj"]
 bg_color = Color(0.16470589, 0.16470589, 0.16470589, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1080859214]
-process_mode = 2
+process_mode = 3
 layer = 10
-script = ExtResource("1_qo2fb")
+script = ExtResource("1_6tw0m")
 
 [node name="RootContainer" type="Control" parent="." unique_id=164016102]
 layout_mode = 3
@@ -76,6 +76,6 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "MAINMENU"
 
-[connection signal="pressed" from="RootContainer/CenterContainer/PanelContainer/VBoxContainer2/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
-[connection signal="pressed" from="RootContainer/CenterContainer/PanelContainer/VBoxContainer2/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
-[connection signal="pressed" from="RootContainer/CenterContainer/PanelContainer/VBoxContainer2/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="RootContainer/CenterContainer/PanelContainer/VBoxContainer2/VBoxContainer/ResumeButton" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="RootContainer/CenterContainer/PanelContainer/VBoxContainer2/VBoxContainer/SettingsButton" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="RootContainer/CenterContainer/PanelContainer/VBoxContainer2/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_pressed"]

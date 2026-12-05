@@ -87,7 +87,6 @@ func _load_values(path: String, defaults: Dictionary) -> Dictionary:
 							values[key] = value
 	return values
 
-
 func _save_values(path: String, values: Dictionary) -> bool:
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	if not file or not file.store_string(JSON.stringify(values, "\t")):

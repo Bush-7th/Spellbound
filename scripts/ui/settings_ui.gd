@@ -9,7 +9,7 @@ const FPS_OPTIONS := [30, 60, 144, 0]
 @onready var fullscreen_checkbox: CheckBox = %FullScreen_CheckBox
 @onready var en_button: Button = %EN_Button
 @onready var ru_button: Button = %RU_Button
-@onready var background: Panel = %ColorRect
+@onready var background: ColorRect = %ColorRect
 
 var is_over_pause := false
 var pending_settings: Dictionary

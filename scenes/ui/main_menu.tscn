@@ -1,31 +1,6 @@
 [gd_scene format=3 uid="uid://sm18n8m6dser"]
 
-[sub_resource type="GDScript" id="GDScript_hifd2"]
-script/source = "extends Control
-@onready var start_button := $%StartButton
-@onready var settings_button := $%SettingsButton
-@onready var quit_button := $%QuitButton
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass
-
-
-
-func _on_start_button_pressed() -> void:
-	get_tree().change_scene_to_file(\"res://scenes/debug/node_2d.tscn\")
-
-
-
-func _on_settings_button_pressed() -> void:
-	var settings_overlay = preload(\"res://scenes/UI/settings_overlay.tscn\").instantiate()
-	add_child(settings_overlay)
-
-
-
-func _on_quit_button_pressed() -> void:
-	get_tree().quit()
-"
+[ext_resource type="Script" uid="uid://bq5qkm5go7wxr" path="res://scripts/ui/main_menu.gd" id="1_sl1te"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t8pki"]
 bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
@@ -48,7 +23,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = SubResource("GDScript_hifd2")
+script = ExtResource("1_sl1te")
 
 [node name="background" type="ColorRect" parent="." unique_id=1181085995]
 layout_mode = 1
