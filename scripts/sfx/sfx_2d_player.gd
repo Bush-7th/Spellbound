@@ -18,6 +18,11 @@ func _ready() -> void:
 	assert(_playback != null, "Sfx2DPlayer: Не удалось получить AudioStreamPlaybackPolyphonic!")
 
 func play_sfx(sfx_name: StringName) -> void:
+	assert(sfx_data != null, "sfx_data пустой. Сделайте с этим что-нибудь.")
+	
 	var sfx_stream: AudioStream = sfx_data.sfx_dict.get(sfx_name)
+	if sfx_stream == null:
+		push_warning("Sfx2D: Звук с именем '" + sfx_name + "' не найден.")
+		
 	if sfx_stream != null and _playback != null:
 		_playback.play_stream(sfx_stream)
