@@ -2,6 +2,7 @@ class_name Sfx2DPlayer
 extends AudioStreamPlayer2D
 
 var _playback: AudioStreamPlaybackPolyphonic
+static var sfx_data: SfxData = preload("res://assets/sfx/world_sfx_data.tres")
 
 func _init() -> void:
 	max_distance = 600.0
@@ -11,13 +12,12 @@ func _ready() -> void:
 	if stream == null:
 		stream = AudioStreamPolyphonic.new()
 	
-	
 	# Запускаем плеер заранее, чтобы получить playback
 	play()
 	_playback = get_stream_playback() as AudioStreamPlaybackPolyphonic
 	assert(_playback != null, "Sfx2DPlayer: Не удалось получить AudioStreamPlaybackPolyphonic!")
 
 func play_sfx(sfx_name: StringName) -> void:
-	var sfx_stream := Sfx2D.get_stream(sfx_name)
+	var sfx_stream: AudioStream = sfx_data.sfx_dict.get(sfx_name)
 	if sfx_stream != null and _playback != null:
 		_playback.play_stream(sfx_stream)
