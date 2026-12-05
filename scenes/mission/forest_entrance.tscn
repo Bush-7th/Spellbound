@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ve323tfqeqq7"]
+
+[ext_resource type="Script" uid="uid://bwcat8ews0x3d" path="res://scripts/mission/basic/entrance.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bw3k1p0m3aikl" path="res://assets/debug/flags.png" id="2_0lfql"]
+
+[sub_resource type="RectangleShape2D" id="Shape"]
+size = Vector2(16, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_is7at"]
+atlas = ExtResource("2_0lfql")
+region = Rect2(0, 0, 16, 32)
+
+[node name="Entrance" type="Area2D" unique_id=899615303]
+collision_layer = 0
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1447318610]
+position = Vector2(0, -20)
+shape = SubResource("Shape")
+
+[node name="Sign" type="Polygon2D" parent="." unique_id=1168297002]
+color = Color(0.65, 0.48, 0.28, 1)
+polygon = PackedVector2Array(-1, 0, -1, -18, -6, -18, -6, -23, 3, -23, 8, -20, 3, -17, 1, -17, 1, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=972892398]
+texture_filter = 1
+texture = SubResource("AtlasTexture_is7at")
+offset = Vector2(0, -16)

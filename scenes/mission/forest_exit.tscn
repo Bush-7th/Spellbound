@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://fgloixjlnmsa"]
+
+[ext_resource type="Script" uid="uid://cfnxp4bijbfnb" path="res://scripts/mission/forest/forest_exit.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bw3k1p0m3aikl" path="res://assets/debug/flags.png" id="2_l2j4c"]
+
+[sub_resource type="RectangleShape2D" id="Shape"]
+size = Vector2(18, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odv1g"]
+atlas = ExtResource("2_l2j4c")
+region = Rect2(16, 0, 16, 32)
+
+[node name="ForestExit" type="Node2D" unique_id=1508178469 node_paths=PackedStringArray("target_area")]
+script = ExtResource("1")
+target_area = NodePath("Goal")
+
+[node name="Goal" type="Area2D" parent="." unique_id=660281259]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=950690373]
+position = Vector2(0, -20)
+shape = SubResource("Shape")
+
+[node name="Pole" type="Line2D" parent="." unique_id=1868267382]
+points = PackedVector2Array(0, 0, 0, -28)
+width = 2.0
+default_color = Color(0.65, 0.48, 0.28, 1)
+
+[node name="Flag" type="Polygon2D" parent="." unique_id=501894644]
+color = Color(0.89, 0.73, 0.36, 1)
+polygon = PackedVector2Array(0, -28, 13, -25, 0, -20)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2117645720]
+texture_filter = 1
+texture = SubResource("AtlasTexture_odv1g")
+offset = Vector2(0, -16)
