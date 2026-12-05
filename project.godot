@@ -18,9 +18,6 @@ config/icon="res://assets/character/icon.svg"
 [autoload]
 
 SceneClock="*uid://b5pj8cwrksney"
-
-[autoload]
-
 SettingsManager="*res://autoload/settings_manager.gd"
 PauseManager="*res://autoload/pause_manager.gd"
 
