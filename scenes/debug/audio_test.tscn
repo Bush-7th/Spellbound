@@ -7,11 +7,11 @@
 [node name="AudioTest2D" type="Node2D" unique_id=1609280717]
 script = ExtResource("1_ke1hx")
 
-[node name="Sfx2DPlayer" type="Node" parent="." unique_id=1112537859]
-script = ExtResource("2_nyg16")
-metadata/_custom_type_script = "uid://b58g5txckx3c5"
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1892158081]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1980307979]
 texture = ExtResource("3_ooqah")
+
+[node name="Sfx2DPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1924060320]
+script = ExtResource("2_nyg16")
+metadata/_custom_type_script = "uid://b58g5txckx3c5"
