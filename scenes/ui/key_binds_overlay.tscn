@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://fyv3cwcqr0gn"]
 
-[ext_resource type="Script" uid="uid://b4andqrbvyais" path="res://Scripts/UI/KeyBindsUI.gd" id="1_v7gsw"]
+[ext_resource type="Script" uid="uid://b4andqrbvyais" path="res://scripts/ui/key_binds_ui.gd" id="1_v7gsw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hh8ll"]
 bg_color = Color(0.16470589, 0.16470589, 0.16470589, 1)
@@ -97,6 +97,7 @@ layout_mode = 2
 theme_override_constants/separation = 15
 
 [node name="Up_HBCont" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer" unique_id=935703469]
+visible = false
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -119,6 +120,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_tejml")
 theme_override_styles/hover = SubResource("StyleBoxFlat_emsxj")
 
 [node name="Down_HBCont" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer" unique_id=1232797448]
+visible = false
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -265,3 +267,12 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_cfgwl")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_8p6kc")
 theme_override_styles/hover = SubResource("StyleBoxFlat_vgu2x")
 text = "APPLY"
+
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/Up_HBCont/Up_Button" to="." method="_on_binding_pressed" binds= ["look_up"]]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/Down_HBCont/Down_Button" to="." method="_on_binding_pressed" binds= ["look_down"]]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/Left_HBCont/Left_Button" to="." method="_on_binding_pressed" binds= ["move_left"]]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/Right_HBCont/Right_Button" to="." method="_on_binding_pressed" binds= ["move_right"]]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/Jump_HBCont/Jump_Button" to="." method="_on_binding_pressed" binds= ["jump"]]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/Dash_HBCont/Dash_Button" to="." method="_on_binding_pressed" binds= ["dash"]]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/Dodge_HBCont2/Dodge_Button" to="." method="_on_binding_pressed" binds= ["dodge"]]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/HBoxContainer/Apply_Button" to="." method="_on_apply_pressed"]

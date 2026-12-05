@@ -1,11 +1,15 @@
 extends Control
 
+@onready var start_button := $%StartButton
+@onready var settings_button := $%SettingsButton
+@onready var quit_button := $%QuitButton
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+func _on_start_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/debug/node_2d.tscn")
 
+func _on_settings_button_pressed() -> void:
+	var settings_overlay = preload("res://scenes/UI/settings_overlay.tscn").instantiate()
+	add_child(settings_overlay)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _on_quit_button_pressed() -> void:
+	get_tree().quit()

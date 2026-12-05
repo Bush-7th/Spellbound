@@ -9,7 +9,7 @@ extends CanvasLayer
 	dash = %Dash_Button,
 	dodge = %Dodge_Button,
 }
-@onready var background: Panel = %ColorRect
+@onready var background: ColorRect = %ColorRect
 
 var is_over_pause := false
 var pending_bindings: Dictionary
