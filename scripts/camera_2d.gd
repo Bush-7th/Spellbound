@@ -13,6 +13,13 @@ extends Camera2D
 # Камера меняет цель, когда игрок выходит за край зоны.
 @export var dead_zone_size: Vector2 = Vector2(96.0, 110.0)
 
+@export_group("Взгляд вперёд")
+## Опережение при полной скорости. Ноль отключает взгляд вперёд.
+@export var look_ahead_distance: float = 20.0
+@export var look_ahead_speed: float = 4.0
+## По X — доля скорости, по Y — доля опережения.
+@export var look_ahead_curve: Curve
+
 @export_group("Взгляд вниз при падении")
 @export var fall_look_distance: float = 60.0
 @export var fall_speed_threshold: float = 500.0
@@ -24,6 +31,8 @@ extends Camera2D
 
 var _anchor: Vector2 = Vector2.ZERO
 var _camera_velocity: Vector2 = Vector2.ZERO
+var _look_ahead: float = 0.0
+var _look_ahead_target: float = 0.0
 var _look_down: float = 0.0
 
 var _focus_target: Node2D = null
@@ -71,23 +80,29 @@ func _process(delta: float) -> void:
 	if not _initialized:
 		_anchor = anchor_target
 
+	var real_velocity: Vector2 = player.get_real_velocity()
+	var previous_anchor_x: float = _anchor.x
 	_update_dead_zone(anchor_target)
-	_update_look_down(player.get_real_velocity().y, delta)
+	_update_look_ahead(real_velocity.x, _anchor.x != previous_anchor_x, delta)
+	_update_look_down(real_velocity.y, delta)
 	_update_focus(delta)
 
 	var director: CameraDirector = _select_director()
-	var goal: Vector2 = _get_goal(director)
+	if _initialized and director != _active_director:
+		_active_director = director
+		_transition_elapsed = 0.0
+		_transitioning = true
+
+	var prediction: float = 0.0
+	if _initialized and not _transitioning:
+		prediction = _get_follow_prediction(real_velocity.x, anchor_target.x - _anchor.x, delta)
+	var goal: Vector2 = _get_goal(director, prediction)
 
 	if not _initialized:
 		_initialized = true
 		_active_director = director
 		global_position = goal
 		return
-
-	if director != _active_director:
-		_active_director = director
-		_transition_elapsed = 0.0
-		_transitioning = true
 
 	_follow(goal, delta)
 
@@ -101,8 +116,8 @@ func _smootherstep(t: float) -> float:
 	return t * t * t * (t * (t * 6.0 - 15.0) + 10.0)
 
 
-func _get_goal(director: CameraDirector) -> Vector2:
-	var base: Vector2 = _anchor + Vector2(0.0, _look_down)
+func _get_goal(director: CameraDirector, prediction: float) -> Vector2:
+	var base: Vector2 = _anchor + Vector2(_look_ahead + prediction, _look_down)
 	base = _constrain_position(base, director)
 
 	# Фокус смешивается с уже ограниченной позицией
@@ -137,6 +152,43 @@ func _follow(goal: Vector2, delta: float) -> void:
 	var damping := Vector2(exp(-response.x * delta), exp(-response.y * delta))
 	_camera_velocity = (_camera_velocity - impulse * response) * damping
 	global_position = goal + (displacement + impulse) * damping
+
+
+func _update_look_ahead(velocity_x: float, anchor_moved: bool, delta: float) -> void:
+	if look_ahead_distance <= 0.0:
+		_look_ahead_target = 0.0
+		_look_ahead = 0.0
+		return
+
+	# Запоминаем цель до следующего сдвига зоны, включая разворот внутри неё.
+	if anchor_moved:
+		var speed_ratio: float = clampf(absf(velocity_x) / maxf(player.move_speed, 1.0), 0.0, 1.0)
+		var weight: float = speed_ratio
+		if look_ahead_curve != null:
+			weight = look_ahead_curve.sample_baked(speed_ratio)
+		# Компенсируем полуширину зоны, чтобы опережение считалось от игрока.
+		var lead: float = look_ahead_distance * weight
+		_look_ahead_target = signf(velocity_x) * (dead_zone_size.x * 0.5 + lead)
+
+	_look_ahead = lerpf(_look_ahead, _look_ahead_target, _smoothing(look_ahead_speed, delta))
+
+
+func _get_follow_prediction(velocity_x: float, anchor_offset_x: float, delta: float) -> float:
+	if follow_speed <= 0.0 or delta <= 0.0 or velocity_x * _look_ahead_target <= 0.0:
+		return 0.0
+
+	# Проверяем край зоны и в кадрах, между которыми физика не обновлялась.
+	var edge: float = signf(velocity_x) * dead_zone_size.x * 0.5
+	if not is_equal_approx(anchor_offset_x, edge):
+		return 0.0
+
+	# Упреждение компенсирует задержку критически демпфированного _follow.
+	var response_step: float = follow_speed * delta
+	if response_step < 0.001:
+		return velocity_x * (2.0 / follow_speed - delta * 0.5)
+	var decay: float = exp(-response_step)
+	var weight: float = 1.0 - decay
+	return velocity_x * delta * decay * (weight + response_step) / (weight * weight)
 
 
 func _update_look_down(velocity_y: float, delta: float) -> void:
