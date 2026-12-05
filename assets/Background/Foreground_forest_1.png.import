@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://o6sp3qdi02an"
-path="res://.godot/imported/Лес_перений план_1.png-5d3eada068fd7f43fb819dd9f9344a63.ctex"
+path="res://.godot/imported/Foreground_forest_1.png-1b7abe1a5d17e37221de055c05c1e286.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Background/Лес_перений план_1.png"
-dest_files=["res://.godot/imported/Лес_перений план_1.png-5d3eada068fd7f43fb819dd9f9344a63.ctex"]
+source_file="res://assets/Background/Foreground_forest_1.png"
+dest_files=["res://.godot/imported/Foreground_forest_1.png-1b7abe1a5d17e37221de055c05c1e286.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c4fonxi2sxc4n"
-path="res://.godot/imported/icon.svg-67e9583fec14608b1be710967fa4d8fe.ctex"
+uid="uid://n3dfrxqwgo8h"
+path="res://.godot/imported/Attack.png-aaa134ee049c1e4ada26d5a78c192cf7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/character/icon.svg"
-dest_files=["res://.godot/imported/icon.svg-67e9583fec14608b1be710967fa4d8fe.ctex"]
+source_file="res://assets/Animations/PlayerAnimation/Attack.png"
+dest_files=["res://.godot/imported/Attack.png-aaa134ee049c1e4ada26d5a78c192cf7.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false
