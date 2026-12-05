@@ -1,5 +1,7 @@
 class_name WaterBall extends RigidBody2D
 
+const Profile := preload("res://scripts/magic/entities/waterball_profile.gd")
+
 @onready var _hsm: LimboHSM = $HSM
 @onready var _visual: Polygon2D = $Visual
 @onready var _collider: CollisionShape2D = $Collider
@@ -13,46 +15,46 @@ signal completed(failed: bool)
 var completion_status := EvaluationStatus.new()
 
 var target: Target
-var force_scale: float = 200
+var force_scale: float = 200.0
+var speed_scale: float = 1.0
+var projectile_size: float = 10.0
+var profile: Profile = preload("res://scenes/projectiles/waterball_profiles/ball.tres")
 @export var follow_time_limit: float = 1
 @export var existence_time_limit: float = 1
 
-var _radius: int = 10
-var radius: int:
-	get:
-		return _radius
-	set(val):
-		_radius = val
-		_collider.shape.radius = val
-		_update_visual()
-
-const _polygon_edge_length: float = 6
-var size_el: float = .2
+var _follow_state: LimboState
+var _existence_state: LimboState
 
 func _ready() -> void:
+	assert(profile != null and profile.collision_shape != null and profile.polygon.size() >= 3, "Projectile geometry required")
+	assert(projectile_size > 0.0, "Projectile size must be positive")
+	var resize := Transform2D(0.0, Vector2.ONE * projectile_size, 0.0, Vector2.ZERO)
+	_visual.polygon = resize * profile.polygon
+	_collider.shape = profile.collision_shape
+	_collider.transform = resize * Transform2D(profile.collision_rotation, Vector2.ZERO)
+	_hsm.update_mode = LimboHSM.PHYSICS
+	_timer.process_callback = Timer.TIMER_PROCESS_PHYSICS
 	_init_state_machine()
-	# Updates collider and visuals
-	radius = radius
 
 func _init_state_machine() -> void:
 	var creation_state := LimboState.new().named("Creation") \
 		.call_on_enter(_create).call_on_update(_process_creation)
-	var follow_state := LimboState.new().named("Follow") \
+	_follow_state = LimboState.new().named("Follow") \
 		.call_on_enter(_start_follow).call_on_update(_process_follow_existence)
-	var existence_state := LimboState.new().named("Existence") \
+	_existence_state = LimboState.new().named("Existence") \
 		.call_on_enter(_start_existence).call_on_update(_process_follow_existence)
 	var destruction_state := LimboState.new().named("Destruction") \
 		.call_on_enter(_destroy)
 	
 	_hsm.add_child(creation_state)
-	_hsm.add_child(follow_state)
-	_hsm.add_child(existence_state)
+	_hsm.add_child(_follow_state)
+	_hsm.add_child(_existence_state)
 	_hsm.add_child(destruction_state)
 	
-	_hsm.add_transition(creation_state, follow_state, &"created")
-	_hsm.add_transition(follow_state, existence_state, &"follow_timeout")
-	_hsm.add_transition(follow_state, destruction_state, &"destroy")
-	_hsm.add_transition(existence_state, destruction_state, &"destroy")
+	_hsm.add_transition(creation_state, _follow_state, &"created")
+	_hsm.add_transition(_follow_state, _existence_state, &"follow_timeout")
+	_hsm.add_transition(_follow_state, destruction_state, &"destroy")
+	_hsm.add_transition(_existence_state, destruction_state, &"destroy")
 	
 	collided.connect(func(): _hsm.dispatch(&"destroy"))
 	
@@ -61,11 +63,12 @@ func _init_state_machine() -> void:
 func eval() -> void:
 	_hsm.set_active(true)
 	_hsm.restart()
-	set_process(true)
 
 func _start_follow() -> void:
 	gravity_scale = 0
 	freeze = false
+	_visual.scale = Vector2.ONE
+	linear_velocity = Vector2.from_angle(global_rotation) * profile.launch_speed * speed_scale
 	
 	_timer.start(follow_time_limit)
 	_timer.timeout.connect(
@@ -87,28 +90,51 @@ func _create() -> void:
 	_visual.scale = Vector2.ONE / 1000
 	
 	_particles_create.restart()
-	_timer.start(_particles_create.lifetime)
+	_timer.start(profile.creation_time if profile.creation_time > 0.0 else _particles_create.lifetime)
 	_timer.timeout.connect(
 		func(): _hsm.dispatch(&"created"),
 		ConnectFlags.CONNECT_ONE_SHOT
 	)
 
-func _process_creation(_delta: float) -> void:
-	_visual.scale = Vector2.ONE * (_timer.wait_time - _timer.time_left) / _timer.wait_time
+func _process_creation(delta: float) -> void:
+	_visual.scale = Vector2.ONE * (1.0 - _timer.time_left / _timer.wait_time)
+	var direction := _direction_to_target(global_position)
+	if profile.turn_speed > 0.0 and not direction.is_zero_approx():
+		global_rotation = rotate_toward(global_rotation, direction.angle(), profile.turn_speed * delta)
 
 func _process_follow_existence(_delta: float) -> void:
-	_visual.scale.x = 1 + clampf(linear_velocity.length(), 0, size_el)
-	_visual.rotation = linear_velocity.angle()
-
-func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
-	if is_instance_valid(target) && !completion_status.has_completed:
-		state.apply_central_force(global_position.direction_to(target.get_position()) * force_scale)
-
-func _physics_process(_delta: float) -> void:
-	if !completion_status.has_completed && get_colliding_bodies().size() > 0:
+	if not get_colliding_bodies().is_empty():
 		_complete(false, EvaluationStatus.SpatialResult.new(global_position, linear_velocity))
 		gravity_scale = 1
 		collided.emit()
+		return
+
+	if linear_velocity.is_zero_approx():
+		return
+	if profile.turn_speed > 0.0:
+		global_rotation = linear_velocity.angle()
+	else:
+		_visual.global_rotation = linear_velocity.angle()
+	_visual.scale.x = 1.0 + clampf(linear_velocity.length(), 0.0, profile.stretch)
+
+func _direction_to_target(origin: Vector2) -> Vector2:
+	if not is_instance_valid(target):
+		return Vector2.ZERO
+	var destination := target.get_position()
+	return origin.direction_to(destination) if destination.is_finite() else Vector2.ZERO
+
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	var active := _hsm.get_active_state()
+	if active == null or (active != _follow_state and active != _existence_state):
+		return
+	var direction := _direction_to_target(state.transform.origin)
+	if direction.is_zero_approx():
+		return
+	if profile.turn_speed > 0.0:
+		var angle := rotate_toward(state.linear_velocity.angle(), direction.angle(), profile.turn_speed * state.step)
+		state.linear_velocity = Vector2.from_angle(angle) * state.linear_velocity.length()
+	else:
+		state.apply_central_force(direction * force_scale * speed_scale)
 
 func _complete(failed: bool, result: EvaluationStatus.SpatialResult = null) -> void:
 	if completion_status.has_completed:
@@ -118,17 +144,6 @@ func _complete(failed: bool, result: EvaluationStatus.SpatialResult = null) -> v
 
 func _exit_tree() -> void:
 	_complete(true)
-
-func _update_visual() -> void:
-	var point_count := roundi(TAU * _radius / _polygon_edge_length)
-	var points := PackedVector2Array()
-	points.resize(point_count)
-	for i in range(0, point_count):
-		var angle := TAU * i / point_count
-		points[i].x = cos(angle) * _radius
-		points[i].y = sin(angle) * _radius
-	
-	_visual.polygon = points
 
 func _destroy() -> void:
 	# A hit resolved success before dispatching destruction; timeouts resolve failure.

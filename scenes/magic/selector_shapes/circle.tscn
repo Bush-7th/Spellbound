@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[sub_resource type="CircleShape2D" id="Shape"]
+radius = 150.0
+
+[node name="CircleSelectorShape" type="Area2D"]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape")
+disabled = true

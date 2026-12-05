@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/magic/entities/waterball_profile.gd" id="1_profile"]
+
+[sub_resource type="CapsuleShape2D" id="Shape"]
+radius = 0.8
+height = 3.2
+
+[resource]
+script = ExtResource("1_profile")
+polygon = PackedVector2Array(1.7, 0, -0.9, 0.8, -1.1, 0, -0.9, -0.8)
+collision_shape = SubResource("Shape")
+collision_rotation = 1.5707964
+clearance = 1.7
+size_factor = 1.4
+count_divisor = 3
+creation_time = 0.6
+launch_speed = 340.0
+turn_speed = 25.132741
+target_radius = 600.0
+stretch = 0.0

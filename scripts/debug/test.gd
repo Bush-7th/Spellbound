@@ -3,21 +3,91 @@ extends CharacterBody2D
 var selector := NearestTargetSelector.new()
 var out: Array[Target] = []
 
-var spell := Spell.new()
+const WATERBALL := preload("res://scripts/magic/spells/waterball.gd")
+const CONE_MODIFIER := preload("res://scripts/magic/modifiers/waterball_cone.gd")
 
-var _facing_dir: Vector2
+const LevelModifiers := preload("res://scripts/debug/waterball_level_modifiers.gd")
+const LEVEL_VARIANTS := {
+	SpellRegister.Attribute.PROJECTILE_COUNT: [LevelModifiers.Count2, LevelModifiers.Count3],
+	SpellRegister.Attribute.PROJECTILE_SPEED_SCALE: [LevelModifiers.Speed2, LevelModifiers.Speed3],
+	SpellRegister.Attribute.PROJECTILE_SIZE: [LevelModifiers.Size2, LevelModifiers.Size3],
+}
+
+const ATTRIBUTE_ACTIONS: Dictionary[StringName, SpellRegister.Attribute] = {
+	&"waterball_count_level": SpellRegister.Attribute.PROJECTILE_COUNT,
+	&"waterball_speed_level": SpellRegister.Attribute.PROJECTILE_SPEED_SCALE,
+	&"waterball_size_level": SpellRegister.Attribute.PROJECTILE_SIZE,
+}
+
+var _spell := Spell.new()
+var _levels: Dictionary[SpellRegister.Attribute, int] = {
+	SpellRegister.Attribute.PROJECTILE_COUNT: 1,
+	SpellRegister.Attribute.PROJECTILE_SPEED_SCALE: 1,
+	SpellRegister.Attribute.PROJECTILE_SIZE: 1,
+}
+var _use_cone := false
+@onready var _mode_label: Label = %WaterballMode
+@onready var _target_region: Node2D = $TargetSelectorShape
+@onready var _spawn_region: Node2D = $SpawnSelectorShape
+@onready var _close_region: CollisionShape2D = $CloseSpawnSelectorShape/Shape
+
+var _facing_dir: Vector2 = Vector2.RIGHT
 var _normal_speed: float = 100
 
 func _init() -> void:
 	SpellRegister.register_all()
+	_compile_waterball()
+
+
+func _ready() -> void:
+	_update_spell_label()
+
+
+func _compile_waterball() -> void:
+	var modifiers: Array[ModifierHolder] = []
+	if _use_cone:
+		modifiers.append(ModifierHolder.new(CONE_MODIFIER))
+	for attribute in _levels:
+		var level := _levels[attribute]
+		if level > 1:
+			modifiers.append(ModifierHolder.new(LEVEL_VARIANTS[attribute][level - 2]))
 	var layer := Spell.SpellLayer.new()
-	layer.spells.append(
-		ElementarySpellHolder.new(preload("res://scripts/magic/spells/waterball.gd")
-	))
-	spell.compile_layers([layer])
+	layer.spells.append(ElementarySpellHolder.new(WATERBALL, modifiers))
+	_spell.compile_layers([layer])
+
+
+func get_free_space_region(kind: SpellRegister.SpawnRegion, anchor: Vector2, direction: Vector2, clearance: float, count: int) -> CollisionShape2D:
+	if kind == SpellRegister.SpawnRegion.CLOSE:
+		var rectangle := _close_region.shape as RectangleShape2D
+		rectangle.size.y = 8.0 + clearance * 2.2 * (count - 1)
+		_close_region.global_transform = Transform2D(direction.angle(), anchor + direction * (20.0 + clearance))
+		return _close_region
+	assert(kind == SpellRegister.SpawnRegion.STANDARD, "Unsupported spawn region")
+	return $SpawnSelectorShape/Shape
+
+
+func _update_spell_label() -> void:
+	var mode := "Cone" if _use_cone else "Waterball"
+	_mode_label.text = "%s  |  Q: Switch form  |  LMB / Space: Cast\n1: Count x%d  |  2: Speed x%d  |  3: Size x%d" % [
+		mode,
+		_levels[SpellRegister.Attribute.PROJECTILE_COUNT],
+		_levels[SpellRegister.Attribute.PROJECTILE_SPEED_SCALE],
+		_levels[SpellRegister.Attribute.PROJECTILE_SIZE],
+	]
 
 var _cast_ctx := CastContext.new()
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
+	var configuration_changed := Input.is_action_just_pressed(&"switch_waterball_form")
+	if configuration_changed:
+		_use_cone = not _use_cone
+	for action in ATTRIBUTE_ACTIONS:
+		if Input.is_action_just_pressed(action):
+			var attribute := ATTRIBUTE_ACTIONS[action]
+			_levels[attribute] = _levels[attribute] % 3 + 1
+			configuration_changed = true
+	if configuration_changed:
+		_compile_waterball()
+		_update_spell_label()
 	velocity.x = Input.get_axis(&'left', &'right')
 	velocity.y = Input.get_axis(&'up', &'down')
 	velocity = velocity.normalized() * (130.0 if Input.is_action_pressed("speed_up") else _normal_speed)
@@ -26,6 +96,8 @@ func _physics_process(delta: float) -> void:
 	var real_velocity := get_real_velocity()
 	if real_velocity.length() > 1:
 		_facing_dir = real_velocity.normalized()
+		_target_region.global_rotation = _facing_dir.angle()
+		_spawn_region.global_rotation = _facing_dir.angle()
 	if Input.is_action_just_pressed("trigger"):
 		_cast_ctx.init(
 			self,
@@ -33,5 +105,5 @@ func _physics_process(delta: float) -> void:
 			_facing_dir * (_normal_speed + real_velocity.length()) / 2,
 			10
 		)
-		spell.eval(_cast_ctx)
+		_spell.eval(_cast_ctx)
 		_cast_ctx.reset()

@@ -4,7 +4,13 @@ class_name SpellRegister extends RefCounted
 enum Attribute {
 	FORCE_SCALE,
 	SHAPE,
+	PROJECTILE_SIZE,
+	PROJECTILE_COUNT,
+	PROJECTILE_SPEED_SCALE,
+	SPAWN_REGION,
 }
+
+enum SpawnRegion { STANDARD, CLOSE }
 
 static var _register: Array[Script] = []
 

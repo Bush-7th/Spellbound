@@ -20,10 +20,8 @@ var selector_transform: Transform2D:
 var region: Node2D:
 	get: return _region
 	set(val):
-		if val is not CollisionShape2D && val is not CollisionPolygon2D:
-			printerr("Incorrect region: %s" % [val])
-		else:
-			_region = val
+		assert(val is CollisionShape2D or val is CollisionPolygon2D, "Invalid free-space region")
+		_region = val
 
 func select_multiple(direct_space_state: PhysicsDirectSpaceState2D, count: int) -> Array[Vector2]:
 	#TODO: update size (?)
@@ -93,10 +91,12 @@ func _pick_random_points(count: int = 1) -> Array[Vector2]:
 			return _pick_random_points_circle(_region, count)
 		if _region.shape is RectangleShape2D:
 			return _pick_random_points_rect(_region, count)
+		if _region.shape is CapsuleShape2D:
+			return _pick_random_points_capsule(_region, count)
 	if _region is CollisionPolygon2D:
 		return _pick_random_points_polygon(_region, count)
 	
-	printerr("Region shape is not set")
+	assert(false, "Unsupported free-space region shape")
 	return []
 
 
@@ -120,11 +120,32 @@ static func _pick_random_points_rect(shape: CollisionShape2D, count: int) -> Arr
 	var rect := shape.shape as RectangleShape2D
 	for i in range(count):
 		var local_pos := Vector2(
-			_prng.randf_range(0, rect.size.x),
-			_prng.randf_range(0, rect.size.y)
+			_prng.randf_range(-rect.size.x * 0.5, rect.size.x * 0.5),
+			_prng.randf_range(-rect.size.y * 0.5, rect.size.y * 0.5)
 		)
 		res[i] = shape.global_transform * local_pos
 	return res
+
+static func _pick_random_points_capsule(region_shape: CollisionShape2D, count: int) -> Array[Vector2]:
+	var capsule := region_shape.shape as CapsuleShape2D
+	var radius := capsule.radius
+	var half_segment := capsule.height * 0.5 - radius
+	var rectangle_area := 4.0 * radius * half_segment
+	var caps_area := PI * radius * radius
+	assert(caps_area > 0.0 and half_segment >= 0.0, "Expected a valid capsule")
+	var points: Array[Vector2] = []
+	points.resize(count)
+	for index in range(count):
+		var point: Vector2
+		if _prng.randf() * (rectangle_area + caps_area) < rectangle_area:
+			point = Vector2(_prng.randf_range(-radius, radius), _prng.randf_range(-half_segment, half_segment))
+		else:
+			var angle := _prng.randf_range(0.0, TAU)
+			point = Vector2.from_angle(angle) * radius * sqrt(_prng.randf())
+			point.y += half_segment if point.y >= 0.0 else -half_segment
+		points[index] = region_shape.global_transform * point
+	return points
+
 
 static func _pick_random_points_polygon(shape: CollisionPolygon2D, count: int) -> Array[Vector2]:
 	var res: Array[Vector2]

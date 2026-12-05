@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/magic/entities/waterball_profile.gd" id="1_profile"]
+
+[sub_resource type="CircleShape2D" id="Shape"]
+radius = 1.0
+
+[resource]
+script = ExtResource("1_profile")
+polygon = PackedVector2Array(1.000000, 0.000000, 0.809017, 0.587785, 0.309017, 0.951057, -0.309017, 0.951057, -0.809017, 0.587785, -1.000000, 0.000000, -0.809017, -0.587785, -0.309017, -0.951057, 0.309017, -0.951057, 0.809017, -0.587785)
+collision_shape = SubResource("Shape")

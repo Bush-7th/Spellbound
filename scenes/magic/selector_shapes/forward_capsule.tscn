@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[sub_resource type="CapsuleShape2D" id="Shape"]
+radius = 45.0
+height = 200.0
+
+[node name="ForwardCapsuleSelectorShape" type="Area2D"]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(110, 0)
+rotation = 1.5707964
+shape = SubResource("Shape")
+disabled = true
