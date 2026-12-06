@@ -5,6 +5,7 @@ const ENTRANCE := preload("res://scenes/mission/forest_entrance.tscn")
 const EXIT := preload("res://scenes/mission/forest_exit.tscn")
 const LAYER_COUNT := 3
 const CHUNKS_PER_LAYER := 3
+const ARRIVAL_CLEARANCE := 16.0
 
 func _get_layer_count() -> int:
 	return LAYER_COUNT
@@ -32,13 +33,18 @@ func _make_map(index: int) -> Node2D:
 	return layer
 
 func _populate_map(index: int, layer: Node2D, chunks: Array[Chunk], mission: Mission) -> void:
-	_place_chunks(layer, chunks)
+	var width := _place_chunks(layer, chunks)
+	mission._set_horizontal_extent(index, Vector2(0, width))
+	if index == 0:
+		mission.start_marker = ^"LeftArrival"
 	var first_ground := layer.get_child(0).get_node(^"Physics") as TileMapLayer
 	var last_ground := layer.get_child(-1).get_node(^"Physics") as TileMapLayer
 	_add_arrival(layer, &"LeftArrival", first_ground, false)
 	_add_arrival(layer, &"RightArrival", last_ground, true)
 	if index > 0:
-		_add_entrance(layer, _surface(first_ground, 1, false), index - 1, ^"RightArrival", true)
+		var left_edge := _surface(first_ground, 0, false)
+		left_edge.x -= first_ground.tile_set.tile_size.x * 0.5
+		_add_entrance(layer, left_edge, index - 1, ^"RightArrival", true)
 	var right_edge := _surface(last_ground, 1, true)
 	if index + 1 < LAYER_COUNT:
 		_add_entrance(layer, right_edge, index + 1, ^"LeftArrival", false)
@@ -47,9 +53,9 @@ func _populate_map(index: int, layer: Node2D, chunks: Array[Chunk], mission: Mis
 		forest_exit.position = right_edge
 		layer.add_child(forest_exit)
 		var objective := mission.current_objective as ReachAreaObjective
-		objective.watch(forest_exit.target_area, mission.is_player)
+		objective.watch(forest_exit.target_area, MissionManager.is_player)
 
-func _place_chunks(layer: Node2D, chunks: Array[Chunk]) -> void:
+func _place_chunks(layer: Node2D, chunks: Array[Chunk]) -> float:
 	var next_x := 0.0
 	for definition in chunks:
 		var chunk := definition.scene.instantiate() as Node2D
@@ -60,6 +66,7 @@ func _place_chunks(layer: Node2D, chunks: Array[Chunk]) -> void:
 		chunk.position = Vector2(next_x - ground.position.x - bounds.position.x * tile_width, 0)
 		next_x += bounds.size.x * tile_width
 		layer.add_child(chunk, true)
+	return next_x
 
 ## Walkable surface in layer coordinates, measured inward from a chunk edge.
 func _surface(ground: TileMapLayer, inset: int, from_right: bool) -> Vector2:
@@ -78,14 +85,47 @@ func _surface(ground: TileMapLayer, inset: int, from_right: bool) -> Vector2:
 func _add_arrival(layer: Node2D, marker_name: StringName, ground: TileMapLayer, from_right: bool) -> void:
 	var marker := Marker2D.new()
 	marker.name = marker_name
-	marker.position = _surface(ground, 3, from_right) + Vector2.UP * ground.tile_set.tile_size.y
+	marker.position = _arrival_surface(ground, from_right) + Vector2.UP * ARRIVAL_CLEARANCE
 	layer.add_child(marker)
+
+func _arrival_surface(ground: TileMapLayer, from_right: bool) -> Vector2:
+	var chunk := ground.get_parent() as Node2D
+	var markers := chunk.get_node_or_null(^"ChunkMarkers") as ChunkMarkers
+	if markers == null || markers.player_entrance_markers.is_empty():
+		return _surface(ground, 3, from_right)
+
+	var to_layer := chunk.transform * ground.transform
+	var hint := markers.transform * markers.player_entrance_markers[0]
+	for point in markers.player_entrance_markers:
+		var candidate := markers.transform * point
+		var closer_to_edge := candidate.x > hint.x if from_right else candidate.x < hint.x
+		if closer_to_edge:
+			hint = candidate
+	var local_hint := ground.transform.affine_inverse() * hint
+	var bounds := ground.get_used_rect()
+	var column := ground.local_to_map(local_hint).x
+	var nearest := INF
+	var surface := local_hint
+	var solid_above := false
+	for y in range(bounds.position.y, bounds.end.y):
+		var cell := Vector2i(column, y)
+		var tile := ground.get_cell_tile_data(cell)
+		var solid := tile != null && tile.get_collision_polygons_count(0) > 0
+		if solid && !solid_above:
+			var top := ground.map_to_local(cell).y - ground.tile_set.tile_size.y * 0.5
+			var distance := absf(top - local_hint.y)
+			if distance < nearest:
+				nearest = distance
+				surface.y = top
+		solid_above = solid
+	assert(nearest < INF, "Player arrival hint has no walkable surface in %s: %s" % [chunk.scene_file_path, hint])
+	return to_layer * surface
 
 func _add_entrance(layer: Node2D, surface: Vector2, destination: int, arrival: NodePath, face_left: bool) -> void:
 	var entrance := ENTRANCE.instantiate() as MissionEntrance
 	entrance.destination_layer = destination
 	entrance.arrival_marker = arrival
 	entrance.position = surface
-	if face_left:
-		entrance.get_node("Sign").scale.x = -1
+	var flag := entrance.get_node(^"Sprite2D") as Sprite2D
+	flag.flip_h = face_left
 	layer.add_child(entrance, true)

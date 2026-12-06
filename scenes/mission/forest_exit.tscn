@@ -21,15 +21,6 @@ collision_layer = 0
 position = Vector2(0, -20)
 shape = SubResource("Shape")
 
-[node name="Pole" type="Line2D" parent="." unique_id=1868267382]
-points = PackedVector2Array(0, 0, 0, -28)
-width = 2.0
-default_color = Color(0.65, 0.48, 0.28, 1)
-
-[node name="Flag" type="Polygon2D" parent="." unique_id=501894644]
-color = Color(0.89, 0.73, 0.36, 1)
-polygon = PackedVector2Array(0, -28, 13, -25, 0, -20)
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2117645720]
 texture_filter = 1
 texture = SubResource("AtlasTexture_odv1g")

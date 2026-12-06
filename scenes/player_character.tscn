@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://c47xpswhni7vt"]
+
+[ext_resource type="Script" uid="uid://ct3x27q56e2mk" path="res://scripts/character/player_character.gd" id="1_uj7mf"]
+[ext_resource type="Texture2D" uid="uid://cn0it45116sie" path="res://assets/character/vadimfall.png" id="2_2vmgx"]
+[ext_resource type="Texture2D" uid="uid://cbogv5urnwaxy" path="res://assets/character/vadim.png" id="3_6unfe"]
+[ext_resource type="Texture2D" uid="uid://d1n7pgunep00m" path="res://assets/character/vadimhit.png" id="4_pxja8"]
+[ext_resource type="Script" uid="uid://dwwapfa6t2n65" path="res://scripts/player_hud.gd" id="5_iadup"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2gg7n"]
+radius = 6.0
+height = 18.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eimw5"]
+atlas = ExtResource("2_2vmgx")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqyxr"]
+atlas = ExtResource("3_6unfe")
+region = Rect2(0, 2, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pgw8g"]
+atlas = ExtResource("3_6unfe")
+region = Rect2(24, 2, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8sswb"]
+atlas = ExtResource("3_6unfe")
+region = Rect2(0, 2, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntng0"]
+atlas = ExtResource("3_6unfe")
+region = Rect2(24, 2, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_riqgy"]
+atlas = ExtResource("3_6unfe")
+region = Rect2(48, 2, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6gkyh"]
+atlas = ExtResource("3_6unfe")
+region = Rect2(72, 2, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q43sy"]
+atlas = ExtResource("3_6unfe")
+region = Rect2(96, 2, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obgla"]
+atlas = ExtResource("3_6unfe")
+region = Rect2(120, 2, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1kxy"]
+atlas = ExtResource("3_6unfe")
+region = Rect2(144, 2, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6lf6"]
+atlas = ExtResource("4_pxja8")
+region = Rect2(0, 0, 168, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vu8nq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eimw5")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqyxr")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pgw8g")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8sswb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ntng0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_riqgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6gkyh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q43sy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obgla")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1kxy")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e6lf6")
+}],
+"loop": 1,
+"name": &"take_damage",
+"speed": 5.0
+}]
+
+[node name="Player_Character" type="CharacterBody2D" unique_id=1346365374]
+script = ExtResource("1_uj7mf")
+dodge_jump_speed = 280.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=915935565]
+shape = SubResource("CapsuleShape2D_2gg7n")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1306611133]
+texture_filter = 1
+position = Vector2(2.4999995, -1)
+scale = Vector2(0.875, 1.0555555)
+sprite_frames = SubResource("SpriteFrames_vu8nq")
+animation = &"idle"
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=589988617 node_paths=PackedStringArray("player", "health_bar", "stamina_bar")]
+script = ExtResource("5_iadup")
+player = NodePath("..")
+health_bar = NodePath("HealthBar")
+stamina_bar = NodePath("StaminaBar")
+
+[node name="HealthBar" type="ProgressBar" parent="UI" unique_id=1646814597]
+modulate = Color(0.8980392, 0.09019608, 0, 1)
+self_modulate = Color(0.8980392, 0.09019608, 0, 1)
+custom_maximum_size = Vector2(100, 20)
+propagate_maximum_size = true
+offset_top = 20.0
+offset_right = 100.0
+offset_bottom = 40.0
+size_flags_horizontal = 0
+value = 100.0
+show_percentage = false
+
+[node name="StaminaBar" type="ProgressBar" parent="UI" unique_id=1211628564]
+modulate = Color(0, 0.7764706, 0, 1)
+self_modulate = Color(0, 0.7764706, 0, 1)
+custom_maximum_size = Vector2(100, 20)
+propagate_maximum_size = true
+offset_right = 99.0
+offset_bottom = 20.0
+show_percentage = false

@@ -3,7 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://bxc3w2e14i07t" path="res://assets/Background/Background_forest_1.png" id="1_3e2au"]
 [ext_resource type="Texture2D" uid="uid://bluvb8ubcfsmf" path="res://assets/Background/Background_forest_2.png" id="2_fm6rs"]
 [ext_resource type="Texture2D" uid="uid://o6sp3qdi02an" path="res://assets/Background/Foreground_forest_1.png" id="3_6puw4"]
-[ext_resource type="Script" path="res://scripts/mission/mission_scene.gd" id="4_mission"]
+[ext_resource type="Script" uid="uid://6y1ep8k7cjf4" path="res://scripts/mission/mission_scene.gd" id="4_mission"]
+[ext_resource type="Script" uid="uid://d3p1chel7ea8a" path="res://scripts/main_director.gd" id="5_6puw4"]
+[ext_resource type="Script" uid="uid://cwsfe1kyp28jm" path="res://scripts/camera_2d.gd" id="6_dtpak"]
 
 [node name="Main" type="Node2D" unique_id=1811002749]
 script = ExtResource("4_mission")
@@ -13,7 +15,7 @@ script = ExtResource("4_mission")
 [node name="Background_0 Parallax" type="Parallax2D" parent="Background" unique_id=1911460262]
 scroll_scale = Vector2(0.1, 1)
 repeat_size = Vector2(500, 0)
-repeat_times = 2
+repeat_times = 3
 
 [node name="Sprite" type="Sprite2D" parent="Background/Background_0 Parallax" unique_id=1820190665]
 texture_filter = 1
@@ -23,7 +25,7 @@ texture = ExtResource("1_3e2au")
 [node name="Background_1 Parallax" type="Parallax2D" parent="Background" unique_id=692201625]
 scroll_scale = Vector2(0.2, 1)
 repeat_size = Vector2(500, 0)
-repeat_times = 2
+repeat_times = 3
 
 [node name="Sprite" type="Sprite2D" parent="Background/Background_1 Parallax" unique_id=1109049773]
 texture_filter = 1
@@ -33,7 +35,7 @@ texture = ExtResource("1_3e2au")
 [node name="Background_2 Parallax" type="Parallax2D" parent="Background" unique_id=297670254]
 scroll_scale = Vector2(0.3, 1)
 repeat_size = Vector2(500, 0)
-repeat_times = 2
+repeat_times = 3
 
 [node name="Sprite" type="Sprite2D" parent="Background/Background_2 Parallax" unique_id=1744064514]
 texture_filter = 1
@@ -43,7 +45,7 @@ texture = ExtResource("2_fm6rs")
 [node name="Foreground Parallax" type="Parallax2D" parent="Background" unique_id=1487498433]
 scroll_scale = Vector2(0.5, 1)
 repeat_size = Vector2(500, 0)
-repeat_times = 2
+repeat_times = 3
 
 [node name="Sprite" type="Sprite2D" parent="Background/Foreground Parallax" unique_id=23955573]
 texture_filter = 1
@@ -53,3 +55,15 @@ texture = ExtResource("3_6puw4")
 [node name="Chunks" type="Node2D" parent="." unique_id=1620735176]
 
 [node name="Persistent" type="Node2D" parent="." unique_id=1269659385]
+
+[node name="CameraDirector" type="Node2D" parent="Persistent" unique_id=1682124047]
+script = ExtResource("5_6puw4")
+bounds = Rect2(0, 0, 500, 300)
+metadata/_custom_type_script = "uid://d3p1chel7ea8a"
+
+[node name="GameCamera" type="Camera2D" parent="Persistent" unique_id=1549898342 node_paths=PackedStringArray("default_director")]
+script = ExtResource("6_dtpak")
+default_director = NodePath("../CameraDirector")
+metadata/_custom_type_script = "uid://cwsfe1kyp28jm"
+
+[node name="PlayerCharacter" parent="Persistent" unique_id=1346365374 instance_placeholder="res://scenes/player_character.tscn"]

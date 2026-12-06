@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://dvt64y1wbtmlx"]
 
 [ext_resource type="TileSet" uid="uid://c0rij18w04m8p" path="res://assets/tileset/tileset.tres" id="1_r1y6h"]
+[ext_resource type="Script" uid="uid://d04w534my4cii" path="res://scripts/mission/basic/chunk_markers.gd" id="2_5lwy4"]
 
 [node name="Chunk0" type="Node2D" unique_id=1090715623]
 
@@ -23,3 +24,9 @@ tile_set = ExtResource("1_r1y6h")
 occlusion_enabled = false
 collision_enabled = false
 navigation_enabled = false
+
+[node name="ChunkMarkers" type="Node2D" parent="." unique_id=1516260794]
+script = ExtResource("2_5lwy4")
+player_entrance_markers = PackedVector2Array(30.461731, 196.13641)
+enemy_spawn_positions = PackedVector2Array(265.1399, 159.17706, 155.04416, 156.84453)
+metadata/_custom_type_script = "uid://d04w534my4cii"

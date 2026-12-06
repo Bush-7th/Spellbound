@@ -26,6 +26,10 @@ SceneClock="*uid://b5pj8cwrksney"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/chunk_markers_editor/plugin.cfg")
+
 [gui]
 
 theme/custom="res://scripts/ui/styles/global_themes.tres"
