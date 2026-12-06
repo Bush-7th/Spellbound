@@ -4,6 +4,8 @@ extends Camera2D
 @export var player: PlayerCharacter
 @export var default_director: CameraDirector
 
+@export var resolution: Vector2 = Vector2(480, 270)
+
 @export_group("Следование")
 @export var follow_speed: float = 16.0
 @export var vertical_follow_speed: float = 10.0
@@ -64,6 +66,8 @@ func _ready() -> void:
 	limit_right = 10000000
 	limit_bottom = 10000000
 
+	zoom = get_viewport().get_visible_rect().size / resolution
+
 	enabled = true
 	make_current()
 
@@ -105,6 +109,25 @@ func _process(delta: float) -> void:
 		return
 
 	_follow(goal, delta)
+
+
+func snap_to_player() -> void:
+	_anchor = player.global_position + Vector2(0.0, vertical_offset)
+	_camera_velocity = Vector2.ZERO
+	_look_ahead = 0.0
+	_look_ahead_target = 0.0
+	_look_down = 0.0
+	_focus_target = null
+	_focus_progress = 0.0
+	_focus_weight = 0.0
+	_desired_focus_weight = 0.0
+	_director_requests.clear()
+	_active_director = default_director
+	_transitioning = false
+	_initialized = true
+	global_position = _constrain_position(_anchor, _active_director)
+	reset_physics_interpolation()
+	force_update_scroll()
 
 
 func _smoothing(speed: float, delta: float) -> float:

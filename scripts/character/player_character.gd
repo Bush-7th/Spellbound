@@ -107,6 +107,17 @@ func _physics_process(delta: float) -> void:
 
 # Гравитация и вертикальная скорость
 
+func teleport_to(world_position: Vector2) -> void:
+	global_position = world_position
+	# Apply the first kinematic transform immediately so Area2D cannot detect
+	# the player at the departure position after a layer swap.
+	var body := get_rid()
+	PhysicsServer2D.body_set_mode(body, PhysicsServer2D.BODY_MODE_STATIC)
+	PhysicsServer2D.body_set_mode(body, PhysicsServer2D.BODY_MODE_KINEMATIC)
+	PhysicsServer2D.body_set_state(body, PhysicsServer2D.BODY_STATE_TRANSFORM, global_transform)
+	reset_physics_interpolation()
+
+
 func _get_up_direction() -> Vector2:
 	var gravity: Vector2 = get_gravity()
 
