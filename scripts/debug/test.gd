@@ -19,7 +19,8 @@ const ATTRIBUTE_ACTIONS: Dictionary[StringName, SpellRegister.Attribute] = {
 	&"waterball_size_level": SpellRegister.Attribute.PROJECTILE_SIZE,
 }
 
-var _spell := Spell.new()
+var _builder := SpellBuilder.new()
+var _spell: Spell
 var _levels: Dictionary[SpellRegister.Attribute, int] = {
 	SpellRegister.Attribute.PROJECTILE_COUNT: 1,
 	SpellRegister.Attribute.PROJECTILE_SPEED_SCALE: 1,
@@ -36,6 +37,8 @@ var _normal_speed: float = 100
 
 func _init() -> void:
 	SpellRegister.register_all()
+	_builder.add_layer()
+	_builder.add_spell(0, WATERBALL)
 	_compile_waterball()
 
 
@@ -51,9 +54,10 @@ func _compile_waterball() -> void:
 		var level := _levels[attribute]
 		if level > 1:
 			modifiers.append(ModifierHolder.new(LEVEL_VARIANTS[attribute][level - 2]))
-	var layer := Spell.SpellLayer.new()
-	layer.spells.append(ElementarySpellHolder.new(WATERBALL, modifiers))
-	_spell.compile_layers([layer])
+	var accepted := _builder.set_modifiers(0, 0, modifiers)
+	assert(accepted, "Waterball controls exceeded the modifier limit")
+	_spell = _builder.finalize()
+	assert(_spell != null, str(_builder.errors))
 
 
 func get_free_space_region(kind: SpellRegister.SpawnRegion, anchor: Vector2, direction: Vector2, clearance: float, count: int) -> CollisionShape2D:

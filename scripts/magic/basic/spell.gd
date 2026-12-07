@@ -1,12 +1,19 @@
 class_name Spell extends RefCounted
 
+var _authored_layers: Array[SpellLayer] = []
 var _program: Array[Operation] = []
 var _executions: Array[Execution] = []
 
-## Authoring boundary for SpellBuilder. Runtime only sees operations and waits.
+func copy_authored_layers() -> Array[SpellLayer]:
+	return SpellLayer.copy_layers(_authored_layers)
+
+## Low-level callers supply an explicit execution order.
 func compile_layers(layers: Array[SpellLayer]) -> void:
+	_compile(layers, layers)
+
+func _compile(authored: Array[SpellLayer], ordered: Array[SpellLayer]) -> void:
 	var operations: Array[Operation] = []
-	for layer in layers:
+	for layer in ordered:
 		for spell in layer.spells:
 			operations.append(Operation.evaluate(spell))
 		operations.append(Operation.wait_for_effects())
@@ -16,8 +23,9 @@ func compile_layers(layers: Array[SpellLayer]) -> void:
 		if operations[i].kind == Operation.Kind.EVALUATE:
 			remaining += 1
 		operations[i].remaining_spells = remaining
+	operations.make_read_only()
+	_authored_layers = SpellLayer.copy_layers(authored)
 	_program = operations
-	_program.make_read_only()
 
 func eval(cast_ctx: CastContext) -> EvaluationStatus:
 	assert(cast_ctx != null, "CastContext required")
@@ -33,6 +41,14 @@ func _execution_finished(execution: Execution) -> void:
 
 class SpellLayer extends RefCounted:
 	var spells: Array[ElementarySpellHolder] = []
+
+	static func copy_layers(layers: Array[SpellLayer]) -> Array[SpellLayer]:
+		var copies: Array[SpellLayer] = []
+		for layer in layers:
+			var copy := SpellLayer.new()
+			copy.spells = layer.spells.duplicate()
+			copies.append(copy)
+		return copies
 
 class Operation extends RefCounted:
 	enum Kind { EVALUATE, WAIT }

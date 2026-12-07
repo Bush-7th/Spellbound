@@ -1,6 +1,6 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" format=3 uid="uid://d1g4004l4ixe0"]
 
-[ext_resource type="Script" path="res://scripts/magic/entities/waterball_profile.gd" id="1_profile"]
+[ext_resource type="Script" uid="uid://8r6lsse3xbbj" path="res://scripts/magic/entities/waterball_profile.gd" id="1_profile"]
 
 [sub_resource type="CapsuleShape2D" id="Shape"]
 radius = 0.8

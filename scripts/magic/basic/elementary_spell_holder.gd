@@ -1,19 +1,31 @@
 class_name ElementarySpellHolder extends RefCounted
 
 var _script: Script
+var _info: SpellRegister.SpellInfo
 
 var _eval: Callable
 var _attributes: Dictionary[SpellRegister.Attribute, Callable] = {}
 var _modifiers: Array[ModifierHolder] = []
 
+var spell_script: Script:
+	get: return _script
+var info: SpellRegister.SpellInfo:
+	get: return _info
+var modifiers: Array[ModifierHolder]:
+	get: return _modifiers
+
 ## Configuration is captured once. SpellBuilder owns compatibility and ordering.
 func _init(script: Script, modifiers: Array[ModifierHolder] = []) -> void:
 	assert(script != null, "Spell script required")
 	_script = script
+	_info = script.get(&"info") as SpellRegister.SpellInfo
 	_eval = script.eval
 	_attributes = script.attributes
 	_modifiers = modifiers.duplicate()
 	_modifiers.make_read_only()
+
+func supports_attribute(attribute: SpellRegister.Attribute) -> bool:
+	return _attributes.has(attribute)
 
 func eval(ctx: BranchContext, allocate_impact: Callable) -> Array[BranchContext]:
 	assert(allocate_impact.is_valid(), "Impact allocator required")

@@ -5,6 +5,8 @@ var _eval: Callable
 var _attributes: Dictionary[SpellRegister.Attribute, Callable] = {}
 var _info: Modifier.Info
 
+var modifier_script: Script:
+	get: return _script
 var attributes: Dictionary[SpellRegister.Attribute, Callable]:
 	get: return _attributes
 var info: Modifier.Info:

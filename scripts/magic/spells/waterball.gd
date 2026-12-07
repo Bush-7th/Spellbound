@@ -91,9 +91,10 @@ static func eval(ctx: BranchContext, _impact: float, values: Dictionary[SpellReg
 		waterball.eval()
 	return children
 
-static var _info: SpellRegister.SpellInfo = (
-	SpellRegister.SpellInfo.new(
-		SpellRegister.MagicSchool.ELEMENTAL
-))
-static var info:
+static var _info := SpellRegister.SpellInfo.new(
+	SpellRegister.MagicSchool.ELEMENTAL,
+	SpellRegister.Field.ANCHOR | SpellRegister.Field.IMPULSE | SpellRegister.Field.TARGETS,
+	SpellRegister.Field.SUBJECTS,
+)
+static var info: SpellRegister.SpellInfo:
 	get: return _info

@@ -12,6 +12,15 @@ enum Attribute {
 
 enum SpawnRegion { STANDARD, CLOSE }
 
+## Branch fields an elementary spell can read or produce during its own eval.
+enum Field {
+	ANCHOR = 1 << 0,
+	IMPULSE = 1 << 1,
+	TARGETS = 1 << 2,
+	SUBJECTS = 1 << 3,
+	REMAINING_IMPACT = 1 << 4,
+}
+
 static var _register: Array[Script] = []
 
 static func register_all(path: String = "res://scripts/magic/spells") -> void:
@@ -24,20 +33,20 @@ static func register_all(path: String = "res://scripts/magic/spells") -> void:
 
 class SpellInfo:
 	var _school: MagicSchool
-	#var _input
-	#var _output
-	
-	func _init(school: MagicSchool) -> void:
-		_school = school
-	
+	var _input: int
+	var _output: int
+
 	var school: MagicSchool:
 		get: return _school
-	
-	#var input:
-		#get: return _input
-	
-	#var output:
-		#get: return _output
+	var input: int:
+		get: return _input
+	var output: int:
+		get: return _output
+
+	func _init(magic_school: MagicSchool, input_fields: int = 0, output_fields: int = 0) -> void:
+		_school = magic_school
+		_input = input_fields
+		_output = output_fields
 
 enum MagicSchool {
 	ELEMENTAL,
