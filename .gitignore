@@ -2,3 +2,7 @@
 .godot/
 /android/
 /demo/
+
+# Ignore windows temp files
+~*
+*.tmp
