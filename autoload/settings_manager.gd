@@ -5,7 +5,7 @@ const CONTROLS_PATH := "user://controls.json"
 
 # Эти ключи используются в существующих файлах настроек.
 const DEFAULT_SETTINGS := {
-	Volume = 1.0,
+	Volume = 100.0,
 	VSync = DisplayServer.VSYNC_ENABLED,
 	Fullscreen = false,
 	Language = "ru",
@@ -44,7 +44,8 @@ func apply_settings() -> void:
 
 	var master_bus := AudioServer.get_bus_index(&"Master")
 	if master_bus != -1:
-		AudioServer.set_bus_volume_linear(master_bus, float(settings.Volume))
+		var volume := clampf(float(settings.Volume) / 100.0, 0.0, 1.0)
+		AudioServer.set_bus_volume_linear(master_bus, volume)
 
 	TranslationServer.set_locale(settings.Language)
 
