@@ -5,7 +5,7 @@ var _query := PhysicsShapeQueryParameters2D.new()
 
 var _region: Node2D
 
-const _max_batch_size := 128
+const _max_batch_size := 64
 
 var selector_shape: Shape2D:
 	get: return _query_shape

@@ -3,9 +3,13 @@ class_name ForestMissionFactory extends MissionFactory
 const CHUNKS: ChunkData = preload("res://scenes/chunks/forest/forest.tres")
 const ENTRANCE := preload("res://scenes/mission/forest_entrance.tscn")
 const EXIT := preload("res://scenes/mission/forest_exit.tscn")
+const ENEMY := preload("res://scenes/enemies/enemy.tscn")
 const LAYER_COUNT := 3
 const CHUNKS_PER_LAYER := 3
 const ARRIVAL_CLEARANCE := 16.0
+const MIN_ENEMIES := 5
+const MAX_ENEMIES := 10
+const REMAINING_ENEMIES := &"_forest_remaining_enemies"
 
 func _get_layer_count() -> int:
 	return LAYER_COUNT
@@ -54,6 +58,29 @@ func _populate_map(index: int, layer: Node2D, chunks: Array[Chunk], mission: Mis
 		layer.add_child(forest_exit)
 		var objective := mission.current_objective as ReachAreaObjective
 		objective.watch(forest_exit.target_area, MissionManager.is_player)
+	_spawn_enemies(layer, index, mission)
+
+func _spawn_enemies(layer: Node2D, index: int, mission: Mission) -> void:
+	var positions: Array[Vector2] = []
+	for chunk in layer.get_children():
+		var markers := chunk.get_node_or_null(^"ChunkMarkers") as ChunkMarkers
+		if markers == null:
+			continue
+		var to_layer: Transform2D = chunk.transform * markers.transform
+		for position in markers.enemy_spawn_positions:
+			positions.append(to_layer * position)
+
+	positions.shuffle()
+	var remaining: int = randi_range(MIN_ENEMIES, MAX_ENEMIES) if index == 0 else mission.get_meta(REMAINING_ENEMIES)
+	var count := mini(positions.size(), ceili(float(remaining) / (LAYER_COUNT - index)))
+	for i in count:
+		var enemy := ENEMY.instantiate() as EnemyCharacter
+		enemy.position = positions[i]
+		layer.add_child(enemy, true)
+	if index + 1 < LAYER_COUNT:
+		mission.set_meta(REMAINING_ENEMIES, remaining - count)
+	else:
+		mission.remove_meta(REMAINING_ENEMIES)
 
 func _place_chunks(layer: Node2D, chunks: Array[Chunk]) -> float:
 	var next_x := 0.0

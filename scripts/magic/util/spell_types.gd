@@ -8,6 +8,7 @@ enum Attribute {
 	PROJECTILE_COUNT,
 	PROJECTILE_SPEED_SCALE,
 	SPAWN_REGION,
+	DAMAGE,
 }
 
 enum SpawnRegion { STANDARD, CLOSE }

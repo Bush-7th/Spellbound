@@ -27,6 +27,6 @@ navigation_enabled = false
 
 [node name="ChunkMarkers" type="Node2D" parent="." unique_id=1959365504]
 script = ExtResource("2_idbyi")
-player_entrance_markers = PackedVector2Array(15, 10, 18.53878, 180.72073)
+player_entrance_markers = PackedVector2Array(15, 10, 18.53878, 180.72073, 216, 160)
 enemy_spawn_positions = PackedVector2Array(151.28131, 159.51585, 267.05997, 161.63634)
 metadata/_custom_type_script = "uid://d04w534my4cii"

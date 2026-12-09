@@ -1,28 +1,30 @@
 [gd_scene format=3 uid="uid://4cv7702k07sa"]
 
 [ext_resource type="Script" uid="uid://cp3eb75l1vy6v" path="res://scripts/character/enemy_character.gd" id="1_enemy"]
+[ext_resource type="SpriteFrames" uid="uid://bds3vuafnekxu" path="res://assets/Animations/SkeletonAnimation/skeleton_frames.tres" id="2_38ino"]
 [ext_resource type="BehaviorTree" uid="uid://b45d184hsc4tr" path="res://ai/trees/enemy_behavior.tres" id="2_behavior"]
-[ext_resource type="SpriteFrames" path="res://assets/character/enemy_prototype_frames.tres" id="3_frames"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_enemy"]
-radius = 6.0
-height = 18.0
+radius = 16.0
+height = 56.0
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_38ino"]
 
 [node name="Enemy" type="CharacterBody2D" unique_id=87869736]
-collision_layer = 4
+collision_layer = 6
 script = ExtResource("1_enemy")
+edge_probe_depth = 45.0
+attack_range = 36.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=331496635]
+position = Vector2(0, 2)
 shape = SubResource("CapsuleShape2D_enemy")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=75133147]
-self_modulate = Color(1, 0.53, 0.48, 1)
 texture_filter = 1
 position = Vector2(2.5, -1)
 scale = Vector2(0.875, 1.0555555)
-sprite_frames = ExtResource("3_frames")
+sprite_frames = ExtResource("2_38ino")
 animation = &"idle"
 
 [node name="BTPlayer" type="BTPlayer" parent="." unique_id=1243504539]

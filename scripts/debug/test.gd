@@ -87,7 +87,7 @@ func get_free_space_region(kind: SpellTypes.SpawnRegion, anchor: Vector2, direct
 
 func _update_spell_label() -> void:
 	var mode := "Cone" if _use_cone else "Waterball"
-	_mode_label.text = "%s  |  Q: Switch form  |  LMB / Space: Cast\n1: Count x%d  |  2: Speed x%d  |  3: Size x%d" % [
+	_mode_label.text = "%s  |  Q: Switch form  |  LMB: Cast\n1: Count x%d  |  2: Speed x%d  |  3: Size x%d" % [
 		mode,
 		_levels[SpellTypes.Attribute.PROJECTILE_COUNT],
 		_levels[SpellTypes.Attribute.PROJECTILE_SPEED_SCALE],
@@ -107,8 +107,8 @@ func _physics_process(_delta: float) -> void:
 	if configuration_changed:
 		_compile_waterball()
 		_update_spell_label()
-	velocity.x = Input.get_axis(&'left', &'right')
-	velocity.y = Input.get_axis(&'up', &'down')
+	velocity.x = Input.get_axis(&"move_left", &"move_right")
+	velocity.y = Input.get_axis(&"look_up", &"look_down")
 	velocity = velocity.normalized() * (130.0 if Input.is_action_pressed("speed_up") else _normal_speed)
 	move_and_slide()
 	
@@ -117,7 +117,7 @@ func _physics_process(_delta: float) -> void:
 		_facing_dir = real_velocity.normalized()
 		_target_region.global_rotation = _facing_dir.angle()
 		_spawn_region.global_rotation = _facing_dir.angle()
-	if Input.is_action_just_pressed("trigger"):
+	if Input.is_action_just_pressed(&"trigger_primary"):
 		_cast_ctx.init(
 			self,
 			self.global_position,

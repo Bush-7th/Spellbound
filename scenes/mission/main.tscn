@@ -7,6 +7,12 @@
 [ext_resource type="Script" uid="uid://d3p1chel7ea8a" path="res://scripts/main_director.gd" id="5_6puw4"]
 [ext_resource type="Script" uid="uid://cwsfe1kyp28jm" path="res://scripts/camera_2d.gd" id="6_dtpak"]
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dtpak"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ji887"]
+normal = Vector2(-1, 0)
+
 [node name="Main" type="Node2D" unique_id=1811002749]
 script = ExtResource("4_mission")
 
@@ -67,3 +73,12 @@ default_director = NodePath("../CameraDirector")
 metadata/_custom_type_script = "uid://cwsfe1kyp28jm"
 
 [node name="PlayerCharacter" parent="Persistent" unique_id=1346365374 instance_placeholder="res://scenes/player_character.tscn"]
+
+[node name="WorldBoundary" type="StaticBody2D" parent="Persistent" unique_id=711622936]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Persistent/WorldBoundary" unique_id=1472128437]
+shape = SubResource("WorldBoundaryShape2D_dtpak")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Persistent/WorldBoundary" unique_id=1330721887]
+position = Vector2(864, 0)
+shape = SubResource("WorldBoundaryShape2D_ji887")

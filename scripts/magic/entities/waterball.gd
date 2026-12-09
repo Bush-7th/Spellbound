@@ -1,6 +1,7 @@
 class_name WaterBall extends RigidBody2D
 
 const Profile := preload("res://scripts/magic/entities/waterball_profile.gd")
+const BASE_DAMAGE := 15
 
 @onready var _hsm: LimboHSM = $HSM
 @onready var _visual: Polygon2D = $Visual
@@ -18,6 +19,7 @@ var target: Target
 var force_scale: float = 200.0
 var speed_scale: float = 1.0
 var projectile_size: float = 10.0
+var damage := BASE_DAMAGE
 var profile: Profile = preload("res://scenes/projectiles/waterball_profiles/ball.tres")
 @export var follow_time_limit: float = 1
 @export var existence_time_limit: float = 1
@@ -103,7 +105,12 @@ func _process_creation(delta: float) -> void:
 		global_rotation = rotate_toward(global_rotation, direction.angle(), profile.turn_speed * delta)
 
 func _process_follow_existence(_delta: float) -> void:
-	if not get_colliding_bodies().is_empty():
+	var bodies := get_colliding_bodies()
+	if not bodies.is_empty():
+		for body in bodies:
+			if body.has_method(&"take_damage"):
+				body.call(&"take_damage", damage)
+				break
 		_complete(false, EvaluationStatus.SpatialResult.new(global_position, linear_velocity))
 		gravity_scale = 1
 		collided.emit()

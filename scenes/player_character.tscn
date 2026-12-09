@@ -1,119 +1,20 @@
 [gd_scene format=3 uid="uid://c47xpswhni7vt"]
 
 [ext_resource type="Script" uid="uid://ct3x27q56e2mk" path="res://scripts/character/player_character.gd" id="1_uj7mf"]
-[ext_resource type="Texture2D" uid="uid://cn0it45116sie" path="res://assets/character/vadimfall.png" id="2_2vmgx"]
-[ext_resource type="Texture2D" uid="uid://cbogv5urnwaxy" path="res://assets/character/vadim.png" id="3_6unfe"]
-[ext_resource type="Texture2D" uid="uid://d1n7pgunep00m" path="res://assets/character/vadimhit.png" id="4_pxja8"]
+[ext_resource type="SpriteFrames" uid="uid://dtjxk5y4n2j3o" path="res://assets/Animations/PlayerAnimation/player_frames.tres" id="2_2vmgx"]
 [ext_resource type="Script" uid="uid://dwwapfa6t2n65" path="res://scripts/player_hud.gd" id="5_iadup"]
+[ext_resource type="PackedScene" path="res://scenes/magic/selector_shapes/forward_box.tscn" id="6_spawn"]
+[ext_resource type="PackedScene" path="res://scenes/magic/selector_shapes/close_box.tscn" id="7_spawn_close"]
+[ext_resource type="Shader" uid="uid://d0tnt32iye0s4" path="res://assets/shaders/pixelate.gdshader" id="8_liquid"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2gg7n"]
 radius = 6.0
-height = 18.0
+height = 32.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_eimw5"]
-atlas = ExtResource("2_2vmgx")
-region = Rect2(0, 0, 24, 24)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jqyxr"]
-atlas = ExtResource("3_6unfe")
-region = Rect2(0, 2, 24, 18)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pgw8g"]
-atlas = ExtResource("3_6unfe")
-region = Rect2(24, 2, 24, 18)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8sswb"]
-atlas = ExtResource("3_6unfe")
-region = Rect2(0, 2, 24, 18)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ntng0"]
-atlas = ExtResource("3_6unfe")
-region = Rect2(24, 2, 24, 18)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_riqgy"]
-atlas = ExtResource("3_6unfe")
-region = Rect2(48, 2, 24, 18)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6gkyh"]
-atlas = ExtResource("3_6unfe")
-region = Rect2(72, 2, 24, 18)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q43sy"]
-atlas = ExtResource("3_6unfe")
-region = Rect2(96, 2, 24, 18)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_obgla"]
-atlas = ExtResource("3_6unfe")
-region = Rect2(120, 2, 24, 18)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_e1kxy"]
-atlas = ExtResource("3_6unfe")
-region = Rect2(144, 2, 24, 18)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_e6lf6"]
-atlas = ExtResource("4_pxja8")
-region = Rect2(0, 0, 168, 20)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_vu8nq"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_eimw5")
-}],
-"loop": 1,
-"name": &"fall",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jqyxr")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pgw8g")
-}],
-"loop": 1,
-"name": &"jump",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8sswb")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ntng0")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_riqgy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6gkyh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_q43sy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_obgla")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e1kxy")
-}],
-"loop": 1,
-"name": &"move",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e6lf6")
-}],
-"loop": 1,
-"name": &"take_damage",
-"speed": 5.0
-}]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_liquid"]
+shader = ExtResource("8_liquid")
+shader_parameter/target_resolution = Vector2i(320, 180)
+shader_parameter/max_alpha = 0.5
 
 [node name="Player_Character" type="CharacterBody2D" unique_id=1346365374]
 script = ExtResource("1_uj7mf")
@@ -126,8 +27,18 @@ shape = SubResource("CapsuleShape2D_2gg7n")
 texture_filter = 1
 position = Vector2(2.4999995, -1)
 scale = Vector2(0.875, 1.0555555)
-sprite_frames = SubResource("SpriteFrames_vu8nq")
-animation = &"idle"
+sprite_frames = ExtResource("2_2vmgx")
+animation = &"attack"
+
+[node name="SpawnSelectorShape" parent="." unique_id=936523 instance=ExtResource("6_spawn")]
+
+[node name="CloseSpawnSelectorShape" parent="." unique_id=773066507 instance=ExtResource("7_spawn_close")]
+
+[node name="LiquidCanvas" type="CanvasGroup" parent="." unique_id=2134894268]
+unique_name_in_owner = true
+top_level = true
+material = SubResource("ShaderMaterial_liquid")
+use_mipmaps = true
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=589988617 node_paths=PackedStringArray("player", "health_bar", "stamina_bar")]
 script = ExtResource("5_iadup")
