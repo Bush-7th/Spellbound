@@ -1,0 +1,45 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://b45d184hsc4tr"]
+
+[ext_resource type="Script" uid="uid://bws1v6gqovulk" path="res://ai/tasks/enemy/check_player.gd" id="1_check"]
+[ext_resource type="Script" uid="uid://2dbs4q5iihcx" path="res://ai/tasks/enemy/attack_player.gd" id="2_attack"]
+[ext_resource type="Script" uid="uid://bpagbljmn23l8" path="res://ai/tasks/enemy/chase_player.gd" id="3_chase"]
+[ext_resource type="Script" uid="uid://b1b2bcqd62jrl" path="res://ai/tasks/enemy/patrol.gd" id="4_patrol"]
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_sasvj"]
+
+[sub_resource type="BTCondition" id="BTCondition_attack_ready"]
+custom_name = "Игрок виден, в радиусе удара и атака готова"
+script = ExtResource("1_check")
+require_attack_ready = true
+
+[sub_resource type="BTAction" id="BTAction_attack"]
+custom_name = "Замах и удар"
+script = ExtResource("2_attack")
+
+[sub_resource type="BTDynamicSequence" id="BTDynamicSequence_attack"]
+custom_name = "Атака"
+children = [SubResource("BTCondition_attack_ready"), SubResource("BTAction_attack")]
+
+[sub_resource type="BTCondition" id="BTCondition_chase_target"]
+custom_name = "Есть цель для погони"
+script = ExtResource("1_check")
+
+[sub_resource type="BTAction" id="BTAction_chase"]
+custom_name = "Двигаться к игроку"
+script = ExtResource("3_chase")
+
+[sub_resource type="BTDynamicSequence" id="BTDynamicSequence_chase"]
+custom_name = "Погоня"
+children = [SubResource("BTCondition_chase_target"), SubResource("BTAction_chase")]
+
+[sub_resource type="BTAction" id="BTAction_patrol"]
+custom_name = "Патрулирование"
+script = ExtResource("4_patrol")
+
+[sub_resource type="BTDynamicSelector" id="BTDynamicSelector_root"]
+children = [SubResource("BTDynamicSequence_attack"), SubResource("BTDynamicSequence_chase"), SubResource("BTAction_patrol")]
+
+[resource]
+description = "Приоритеты противника: атака, погоня, патрулирование."
+blackboard_plan = SubResource("BlackboardPlan_sasvj")
+root_task = SubResource("BTDynamicSelector_root")

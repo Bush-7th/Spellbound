@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy.tscn" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/character/player_character.gd" id="2_player"]
+[ext_resource type="SpriteFrames" path="res://assets/character/enemy_prototype_frames.tres" id="3_frames"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_player"]
+radius = 6.0
+height = 18.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_main_floor"]
+size = Vector2(448, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_second_floor"]
+size = Vector2(176, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(16, 40)
+
+[node name="EnemyNavigationTest" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(375, 285)
+zoom = Vector2(1.45, 1.45)
+
+[node name="MainFloor" type="StaticBody2D" parent="."]
+position = Vector2(304, 380)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MainFloor"]
+shape = SubResource("RectangleShape2D_main_floor")
+
+[node name="Surface" type="Polygon2D" parent="MainFloor"]
+color = Color(0.35, 0.39, 0.43, 1)
+polygon = PackedVector2Array(-224, -16, 224, -16, 224, 16, -224, 16)
+
+[node name="SecondFloor" type="StaticBody2D" parent="."]
+position = Vector2(664, 380)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SecondFloor"]
+shape = SubResource("RectangleShape2D_second_floor")
+
+[node name="Surface" type="Polygon2D" parent="SecondFloor"]
+color = Color(0.35, 0.39, 0.43, 1)
+polygon = PackedVector2Array(-88, -16, 88, -16, 88, 16, -88, 16)
+
+[node name="Wall" type="StaticBody2D" parent="."]
+position = Vector2(245, 344)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Surface" type="Polygon2D" parent="Wall"]
+color = Color(0.48, 0.51, 0.55, 1)
+polygon = PackedVector2Array(-8, -20, 8, -20, 8, 20, -8, 20)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(174, 350)
+collision_layer = 2
+script = ExtResource("2_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CapsuleShape2D_player")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+position = Vector2(2.5, -1)
+scale = Vector2(0.875, 1.0555555)
+texture_filter = 1
+sprite_frames = ExtResource("3_frames")
+animation = &"idle"
+
+[node name="Enemy" parent="." node_paths=PackedStringArray("player") instance=ExtResource("1_enemy")]
+position = Vector2(396, 350)
+player = NodePath("../Player")

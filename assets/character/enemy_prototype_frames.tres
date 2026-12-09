@@ -1,0 +1,68 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bxi15r055rkpv"]
+
+[ext_resource type="Texture2D" uid="uid://cbogv5urnwaxy" path="res://assets/character/vadim.png" id="1_walk"]
+[ext_resource type="Texture2D" uid="uid://cn0it45116sie" path="res://assets/character/vadimfall.png" id="2_fall"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fall"]
+atlas = ExtResource("2_fall")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle"]
+atlas = ExtResource("1_walk")
+region = Rect2(0, 2, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_step_a"]
+atlas = ExtResource("1_walk")
+region = Rect2(24, 2, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_step_b"]
+atlas = ExtResource("1_walk")
+region = Rect2(72, 2, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_step_c"]
+atlas = ExtResource("1_walk")
+region = Rect2(120, 2, 24, 18)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fall")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_step_a")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_step_a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_step_b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_step_c")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 8.0
+}]
