@@ -1,0 +1,146 @@
+[gd_resource type="Theme" format=3 uid="uid://diwi1swsm0bev"]
+
+[sub_resource type="StyleBoxFlat" id="Style_9"]
+bg_color = Color(0.20392157, 0.20392157, 0.20392157, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Style_8"]
+bg_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Style_4"]
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Style_11"]
+bg_color = Color(1, 0.3019608, 0.6509804, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Style_10"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0, 0.49803922, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Style_3"]
+bg_color = Color(0.16470589, 0.16470589, 0.16470589, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_14"]
+bg_color = Color(1, 0, 0.4980392, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Style_13"]
+bg_color = Color(0.2901961, 0.2901961, 0.2901961, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Style_12"]
+bg_color = Color(0.3137255, 0.3137255, 0.3137255, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Style_5"]
+bg_color = Color(0.20272335, 0.20272335, 0.2027233, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Style_1"]
+bg_color = Color(0, 0, 0, 0.95)
+
+[sub_resource type="StyleBoxFlat" id="Style_6"]
+bg_color = Color(0.14044744, 0.14044744, 0.14044744, 0.6901961)
+
+[sub_resource type="StyleBoxFlat" id="Style_2"]
+bg_color = Color(0, 0, 0, 0.7)
+
+[sub_resource type="StyleBoxFlat" id="Style_7"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.16470589, 0.16470589, 0.16470589, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 10
+expand_margin_left = 2.0
+expand_margin_right = 2.0
+
+[resource]
+FrameRateButton/base_type = &"OptionButton"
+FrameRateButton/styles/hover = SubResource("Style_9")
+FrameRateButton/styles/normal = SubResource("Style_8")
+KeyBindingButton/base_type = &"Button"
+KeyBindingButton/styles/hover = SubResource("Style_9")
+KeyBindingButton/styles/normal = SubResource("Style_4")
+KeyBindingButton/styles/pressed = SubResource("Style_4")
+KeyBindingsActionButton/base_type = &"Button"
+KeyBindingsActionButton/font_sizes/font_size = 20
+KeyBindingsActionButton/styles/hover = SubResource("Style_11")
+KeyBindingsActionButton/styles/normal = SubResource("Style_10")
+KeyBindingsActionButton/styles/pressed = SubResource("Style_11")
+KeyBindingsPanel/base_type = &"PanelContainer"
+KeyBindingsPanel/styles/panel = SubResource("Style_3")
+LanguageButtonActive/base_type = &"Button"
+LanguageButtonActive/colors/font_color = Color(1, 1, 1, 1)
+LanguageButtonActive/colors/font_hover_color = Color(1, 1, 1, 1)
+LanguageButtonActive/colors/font_pressed_color = Color(1, 1, 1, 1)
+LanguageButtonActive/styles/hover = SubResource("Style_11")
+LanguageButtonActive/styles/normal = SubResource("Style_14")
+LanguageButtonActive/styles/pressed = SubResource("Style_14")
+LanguageButtonInactive/base_type = &"Button"
+LanguageButtonInactive/colors/font_color = Color(1, 1, 1, 1)
+LanguageButtonInactive/colors/font_hover_color = Color(1, 1, 1, 1)
+LanguageButtonInactive/colors/font_pressed_color = Color(1, 1, 1, 1)
+LanguageButtonInactive/styles/hover = SubResource("Style_13")
+LanguageButtonInactive/styles/normal = SubResource("Style_12")
+LanguageButtonInactive/styles/pressed = SubResource("Style_12")
+MainMenuBackground/base_type = &"Panel"
+MainMenuBackground/styles/panel = SubResource("Style_3")
+MainMenuButton/base_type = &"Button"
+MainMenuButton/font_sizes/font_size = 37
+MainMenuButton/styles/hover = SubResource("Style_5")
+MainMenuButton/styles/normal = SubResource("Style_4")
+MenuOverlayBackground/base_type = &"Panel"
+MenuOverlayBackground/styles/panel = SubResource("Style_1")
+PauseMenuBackground/base_type = &"Panel"
+PauseMenuBackground/styles/panel = SubResource("Style_6")
+PauseOverlayBackground/base_type = &"Panel"
+PauseOverlayBackground/styles/panel = SubResource("Style_2")
+SettingsActionButton/base_type = &"Button"
+SettingsActionButton/font_sizes/font_size = 20
+SettingsActionButton/styles/hover = SubResource("Style_11")
+SettingsActionButton/styles/normal = SubResource("Style_10")
+SettingsActionButton/styles/pressed = SubResource("Style_11")
+SettingsCheckBox/base_type = &"CheckBox"
+SettingsCheckBox/colors/font_color = Color(0.8, 0.8, 0.8, 1)
+SettingsCheckBox/font_sizes/font_size = 16
+SettingsPanel/base_type = &"PanelContainer"
+SettingsPanel/styles/panel = SubResource("Style_7")

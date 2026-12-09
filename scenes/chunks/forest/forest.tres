@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="ChunkData" format=3 uid="uid://csi5bq7dhck0k"]
+
+[ext_resource type="Script" uid="uid://cfm031k5605dj" path="res://scripts/mission/basic/chunk.gd" id="1_7jxe6"]
+[ext_resource type="Script" uid="uid://5v1kwynb7nvu" path="res://scripts/mission/basic/chunk_data.gd" id="2_ffssq"]
+[ext_resource type="PackedScene" uid="uid://dvt64y1wbtmlx" path="res://scenes/chunks/forest/chunk_0.tscn" id="2_m72p0"]
+[ext_resource type="PackedScene" uid="uid://bhjt63okqo11r" path="res://scenes/chunks/forest/chunk_1.tscn" id="3_twnf3"]
+[ext_resource type="PackedScene" uid="uid://cvjxnkvnvycjl" path="res://scenes/chunks/forest/chunk_2.tscn" id="4_twnf3"]
+
+[sub_resource type="Resource" id="Resource_m72p0"]
+script = ExtResource("1_7jxe6")
+scene = ExtResource("2_m72p0")
+left_y = 5
+right_y = 6
+metadata/_custom_type_script = "uid://cfm031k5605dj"
+
+[sub_resource type="Resource" id="Resource_twnf3"]
+script = ExtResource("1_7jxe6")
+scene = ExtResource("3_twnf3")
+left_y = 6
+right_y = 6
+metadata/_custom_type_script = "uid://cfm031k5605dj"
+
+[sub_resource type="Resource" id="Resource_wk566"]
+script = ExtResource("1_7jxe6")
+scene = ExtResource("4_twnf3")
+left_y = 6
+right_y = 6
+metadata/_custom_type_script = "uid://cfm031k5605dj"
+
+[resource]
+script = ExtResource("2_ffssq")
+data = Array[ExtResource("1_7jxe6")]([SubResource("Resource_m72p0"), SubResource("Resource_twnf3"), SubResource("Resource_wk566")])
+metadata/_custom_type_script = "uid://5v1kwynb7nvu"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SfxData" format=3 uid="uid://jx4l87kq5rtb"]
+
+[ext_resource type="Script" uid="uid://bm358eks0qk8r" path="res://scripts/sfx/sfx_data.gd" id="1_dry5m"]
+[ext_resource type="AudioStream" uid="uid://bptah3yai5nen" path="res://assets/sfx/sci_fi_disallow.wav" id="2_456j1"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tyvji"]
+random_pitch = 1.0686826
+random_volume_offset_db = 1.5
+streams_count = 1
+stream_0/stream = ExtResource("2_456j1")
+
+[resource]
+script = ExtResource("1_dry5m")
+sfx_dict = Dictionary[StringName, AudioStream]({
+&"step": SubResource("AudioStreamRandomizer_tyvji")
+})
+metadata/_custom_type_script = "uid://bm358eks0qk8r"
