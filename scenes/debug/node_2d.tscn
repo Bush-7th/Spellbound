@@ -9,8 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://vs52ocjih14n" path="res://assets/tileset/specific_tiles.png" id="4_q43sy"]
 [ext_resource type="Script" uid="uid://cwsfe1kyp28jm" path="res://scripts/camera_2d.gd" id="7_obgla"]
 [ext_resource type="Texture2D" uid="uid://d1n7pgunep00m" path="res://assets/character/vadimhit.png" id="7_riqgy"]
+[ext_resource type="Script" uid="uid://cp3eb75l1vy6v" path="res://scripts/character/enemy_character.gd" id="10_e6lf6"]
 [ext_resource type="Script" uid="uid://dwwapfa6t2n65" path="res://scripts/player_hud.gd" id="10_pgw8g"]
 [ext_resource type="Script" uid="uid://dvc5en5kh1aws" path="res://scripts/focus_zone.gd" id="11_e1kxy"]
+[ext_resource type="BehaviorTree" uid="uid://b45d184hsc4tr" path="res://ai/trees/enemy_behavior.tres" id="11_e6lf6"]
 [ext_resource type="Script" uid="uid://d3p1chel7ea8a" path="res://scripts/main_director.gd" id="12_pgw8g"]
 [ext_resource type="Script" uid="uid://n8wnsqgn0qmn" path="res://scripts/secret_director_zone.gd" id="14_du4wh"]
 
@@ -245,6 +247,8 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_du4wh"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_va7cj"]
 size = Vector2(179, 93)
 
@@ -311,6 +315,24 @@ propagate_maximum_size = true
 offset_right = 99.0
 offset_bottom = 20.0
 show_percentage = false
+
+[node name="Player_Character2" type="CharacterBody2D" parent="." unique_id=159679844 node_paths=PackedStringArray("player")]
+position = Vector2(259, -21)
+script = ExtResource("10_e6lf6")
+player = NodePath("../Player_Character")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player_Character2" unique_id=2094119590]
+shape = SubResource("CapsuleShape2D_va7cj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player_Character2" unique_id=197561918]
+position = Vector2(2.4999995, -1)
+scale = Vector2(0.875, 1.0555555)
+sprite_frames = SubResource("SpriteFrames_s5v1v")
+animation = &"idle"
+
+[node name="BTPlayer" type="BTPlayer" parent="Player_Character2" unique_id=282861450]
+behavior_tree = ExtResource("11_e6lf6")
+blackboard_plan = SubResource("BlackboardPlan_du4wh")
 
 [node name="FocusZone" type="Area2D" parent="." unique_id=614802688 node_paths=PackedStringArray("camera", "focus_target")]
 position = Vector2(-1, -2)
