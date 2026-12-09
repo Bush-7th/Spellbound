@@ -6,6 +6,10 @@ signal stamina_changed(current: float, maximum: float)
 
 const CAST_IMPACT := 10.0
 const CAST_IMPULSE := 100.0
+const RUN_ANIMATION_THRESHOLD := 0.75
+const ATTACK_ANIMATION_DURATION := 0.30
+const JUMP_ANIMATION_DURATION := 0.55
+const LAND_ANIMATION_DURATION := 0.20
 
 @export var spell_editor: Control
 @export var max_stamina: float = 100.0
@@ -70,11 +74,18 @@ var _queued_spell_casts: Array[PlayerInventory.SpellSlot] = []
 func _ready() -> void:
 	health = max_health
 	stamina = max_stamina
+	# Playback settings belong to this player instance.
+	sprite.sprite_frames = sprite.sprite_frames.duplicate()
+	for animation in [&"attack", &"dash", &"dodge", &"jump", &"land"]:
+		if sprite.sprite_frames.has_animation(animation):
+			sprite.sprite_frames.set_animation_loop_mode(animation, SpriteFrames.LOOP_NONE)
+	sprite.play(_idle_animation())
 
 
 func _physics_process(delta: float) -> void:
-	_cast_queued_spells()
+	var cast_spell := _cast_queued_spells()
 	var current_time: float = SceneClock.time
+	var was_on_floor := is_on_floor()
 
 	up_direction = _get_up_direction()
 
@@ -88,6 +99,7 @@ func _physics_process(delta: float) -> void:
 
 	if is_dodging:
 		_process_dodge(delta)
+		_update_animation(was_on_floor, cast_spell)
 		return
 
 	_update_ground_state(current_time)
@@ -97,7 +109,7 @@ func _physics_process(delta: float) -> void:
 
 	if is_dashing:
 		_process_dash(delta)
-		_update_animation(direction)
+		_update_animation(was_on_floor, cast_spell)
 		return
 
 	_apply_gravity(delta)
@@ -111,7 +123,7 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		_try_jump(current_time)
 
-	_update_animation(direction)
+	_update_animation(was_on_floor, cast_spell)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -130,9 +142,10 @@ func _spell_editor_is_open() -> bool:
 	return is_instance_valid(spell_editor) && spell_editor.is_visible_in_tree()
 
 
-func _cast_queued_spells() -> void:
+func _cast_queued_spells() -> bool:
 	if _queued_spell_casts.is_empty():
-		return
+		return false
+	var cast_spell := false
 	if !_spell_editor_is_open():
 		for slot in _queued_spell_casts:
 			var spell := PlayerData.get_equipped_spell(slot)
@@ -140,7 +153,9 @@ func _cast_queued_spells() -> void:
 				var context := CastContext.new()
 				context.init(self, global_position, Vector2(facing_direction * CAST_IMPULSE, 0), CAST_IMPACT)
 				spell.eval(context)
+				cast_spell = true
 	_queued_spell_casts.clear()
+	return cast_spell
 
 
 func get_free_space_region(kind: SpellTypes.SpawnRegion, anchor: Vector2, direction: Vector2, clearance: float, count: int) -> CollisionShape2D:
@@ -357,8 +372,6 @@ func perform_dodge() -> void:
 	velocity = Vector2(-facing_direction * dodge_speed, 0.0)
 	_set_upward_speed(dodge_jump_speed)
 
-	sprite.flip_h = facing_direction < 0.0
-
 
 func _process_dodge(delta: float) -> void:
 	dodge_timer = maxf(dodge_timer - delta, 0.0)
@@ -427,26 +440,58 @@ func _update_surface_speed() -> void:
 			)
 
 
-func _update_animation(direction: float) -> void:
+func _update_animation(was_on_floor: bool, cast_spell: bool) -> void:
+	sprite.flip_h = facing_direction < 0.0
 	if hurt_animation_timer > 0.0:
 		return
 
-	var state: String
-
-	if not is_on_floor():
-		state = "jump" if get_upward_speed() > 0.0 else "fall"
-	elif absf(velocity.x) < 10.0:
-		state = "idle"
+	var frames := sprite.sprite_frames
+	var upward_speed := get_upward_speed()
+	var horizontal_speed := absf(velocity.x)
+	if is_dodging && frames.has_animation(&"dodge"):
+		_play_animation(&"dodge", dodge_duration)
+	elif is_dashing && frames.has_animation(&"dash"):
+		_play_animation(&"dash", dash_duration)
+	elif cast_spell && frames.has_animation(&"attack"):
+		_play_animation(&"attack", ATTACK_ANIMATION_DURATION, true)
+	elif sprite.animation == &"attack" && sprite.is_playing():
+		return
+	elif !is_on_floor() || upward_speed > 0.0:
+		if upward_speed <= 0.0 && frames.has_animation(&"fall"):
+			_play_animation(&"fall")
+		else:
+			_play_animation(&"jump", JUMP_ANIMATION_DURATION)
+	elif !was_on_floor && frames.has_animation(&"land"):
+		_play_animation(&"land", LAND_ANIMATION_DURATION, true)
+	elif sprite.animation == &"land" && sprite.is_playing():
+		return
+	elif horizontal_speed < 10.0:
+		_play_animation(_idle_animation())
 	else:
-		state = "move"
+		var gait := &"run" if horizontal_speed >= move_speed * RUN_ANIMATION_THRESHOLD else &"walk"
+		_play_animation(gait if frames.has_animation(gait) else &"move")
 
-	if sprite.animation != state:
-		sprite.play(state)
 
-	if direction > 0.0:
-		sprite.flip_h = false
-	elif direction < 0.0:
-		sprite.flip_h = true
+func _idle_animation() -> StringName:
+	return &"idle" if sprite.sprite_frames.has_animation(&"idle") else &"default"
+
+
+func _play_animation(animation: StringName, duration: float = 0.0, restart: bool = false) -> void:
+	if sprite.animation == animation:
+		if !restart:
+			return
+		sprite.stop()
+
+	var frames := sprite.sprite_frames
+	var playback_speed := 1.0
+	if duration > 0.0:
+		var frame_duration := 0.0
+		for index in frames.get_frame_count(animation):
+			frame_duration += frames.get_frame_duration(animation, index)
+		var frames_per_second := frames.get_animation_speed(animation)
+		if frames_per_second > 0.0:
+			playback_speed = frame_duration / (frames_per_second * duration)
+	sprite.play(animation, playback_speed)
 
 
 # Здоровье и стамина

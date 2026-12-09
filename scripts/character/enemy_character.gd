@@ -4,6 +4,10 @@ extends Character
 signal health_changed(current: int, maximum: int)
 signal stamina_changed(current: float, maximum: float)
 
+const RUN_ANIMATION_THRESHOLD := 0.75
+const JUMP_ANIMATION_DURATION := 0.65
+const ATTACK_STRIKE_FRAME := 3
+
 @export_category("Зрение")
 @export var player: PlayerCharacter
 @export var vision_range := 220.0
@@ -19,6 +23,7 @@ signal stamina_changed(current: float, maximum: float)
 @export var patrol_distance := 75.0
 @export_range(0.0, 1.0) var patrol_speed_factor := 0.55
 @export var edge_lookahead := 10.0
+@export var edge_probe_depth := 24.0
 
 @export_category("Атака")
 @export var attack_range := 24.0
@@ -96,6 +101,12 @@ func _ready() -> void:
 	_patrol_direction = facing_direction
 	_patrol_origin = global_position.x
 	_collision_exclusions = [get_rid()]
+	_sprite.sprite_frames = _sprite.sprite_frames.duplicate()
+	for animation in [&"attack", &"dash", &"jump"]:
+		if _sprite.sprite_frames.has_animation(animation):
+			_sprite.sprite_frames.set_animation_loop_mode(animation, SpriteFrames.LOOP_NONE)
+	_sprite.flip_h = facing_direction < 0.0
+	_sprite.play(&"idle")
 
 
 func _physics_process(delta: float) -> void:
@@ -129,6 +140,17 @@ func can_attack() -> bool:
 	return _attack_remaining <= 0.0 and is_on_floor() and _player_in_attack_range()
 
 
+func start_attack_animation() -> void:
+	var frames := _sprite.sprite_frames
+	if not frames.has_animation(&"attack"):
+		return
+	# Keep the wind-up visible until the physics tick that applies the hit.
+	var duration := attack_windup + 1.0 / Engine.physics_ticks_per_second
+	var frame_count := mini(ATTACK_STRIKE_FRAME, frames.get_frame_count(&"attack"))
+	_sprite.stop()
+	_sprite.play(&"attack", _animation_speed(&"attack", duration, frame_count))
+
+
 func wind_up_attack() -> void:
 	facing_direction = _direction_to_player()
 	_winding_up = true
@@ -137,6 +159,9 @@ func wind_up_attack() -> void:
 func attack_player() -> void:
 	if can_attack():
 		_attack_remaining = attack_cooldown
+		if _sprite.animation == &"attack":
+			var last_frame := _sprite.sprite_frames.get_frame_count(&"attack") - 1
+			_sprite.set_frame_and_progress(mini(ATTACK_STRIKE_FRAME, last_frame), 0.0)
 		player.take_damage(attack_damage)
 
 
@@ -273,7 +298,7 @@ func _can_walk(direction: float) -> bool:
 	var forward_speed := maxf(0.0, velocity.x * direction)
 	var braking_distance := forward_speed * forward_speed / (2.0 * maxf(deceleration, 1.0))
 	var ahead := global_position + Vector2(direction * (edge_lookahead + braking_distance), 0.0)
-	var ray := PhysicsRayQueryParameters2D.create(ahead, ahead - up_direction * 24.0, obstacle_mask, _collision_exclusions)
+	var ray := PhysicsRayQueryParameters2D.create(ahead, ahead - up_direction * edge_probe_depth, obstacle_mask, _collision_exclusions)
 	var hit := get_world_2d().direct_space_state.intersect_ray(ray)
 	return not hit.is_empty() and hit.normal.dot(up_direction) >= cos(floor_max_angle)
 
@@ -338,15 +363,6 @@ func _update_special_move(delta: float) -> void:
 
 
 func _update_animation() -> void:
-	var animation := &"idle"
-	if _winding_up and _sprite.sprite_frames.has_animation(&"attack"):
-		animation = &"attack"
-	elif not is_on_floor():
-		animation = &"jump" if velocity.dot(up_direction) > 0.0 else &"fall"
-	elif absf(velocity.x) >= 10.0:
-		animation = &"move"
-	if _sprite.animation != animation and _sprite.sprite_frames.has_animation(animation):
-		_sprite.play(animation)
 	_sprite.flip_h = facing_direction < 0.0
 	var tint := _base_tint
 	if _hurt_remaining > 0.0:
@@ -354,3 +370,39 @@ func _update_animation() -> void:
 	elif _winding_up:
 		tint = Color(1.0, 0.95, 0.48)
 	_sprite.self_modulate = tint
+
+	var frames := _sprite.sprite_frames
+	if _move_state == MoveState.DASH and frames.has_animation(&"dash"):
+		_play_animation(&"dash", dash_duration)
+	elif _move_state == MoveState.DODGE and frames.has_animation(&"jump"):
+		_play_animation(&"jump", dodge_duration)
+	elif _sprite.animation == &"attack" and (_winding_up or (_attack_remaining > 0.0 and _sprite.is_playing())):
+		return
+	elif not is_on_floor():
+		if velocity.dot(up_direction) <= 0.0 and frames.has_animation(&"fall"):
+			_play_animation(&"fall")
+		else:
+			_play_animation(&"jump", JUMP_ANIMATION_DURATION)
+	elif absf(velocity.x) < 10.0:
+		_play_animation(&"idle")
+	else:
+		var gait := &"run" if absf(velocity.x) >= move_speed * RUN_ANIMATION_THRESHOLD else &"walk"
+		_play_animation(gait if frames.has_animation(gait) else &"move")
+
+
+func _play_animation(animation: StringName, duration: float = 0.0) -> void:
+	var frames := _sprite.sprite_frames
+	if _sprite.animation == animation or not frames.has_animation(animation):
+		return
+	_sprite.play(animation, _animation_speed(animation, duration, frames.get_frame_count(animation)))
+
+
+func _animation_speed(animation: StringName, duration: float, frame_count: int) -> float:
+	var frames := _sprite.sprite_frames
+	var frames_per_second := frames.get_animation_speed(animation)
+	if duration <= 0.0 or frames_per_second <= 0.0:
+		return 1.0
+	var frame_duration := 0.0
+	for index in frame_count:
+		frame_duration += frames.get_frame_duration(animation, index)
+	return frame_duration / (frames_per_second * duration)
