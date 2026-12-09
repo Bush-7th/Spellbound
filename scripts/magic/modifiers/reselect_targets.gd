@@ -1,8 +1,8 @@
 @abstract
 extends Modifier
 
-static var _attributes: Dictionary[SpellRegister.Attribute, Callable] = {}
-static var attributes: Dictionary[SpellRegister.Attribute, Callable]:
+static var _attributes: Dictionary[SpellTypes.Attribute, Callable] = {}
+static var attributes: Dictionary[SpellTypes.Attribute, Callable]:
 	get: return _attributes
 
 static var _info := Modifier.Info.new()

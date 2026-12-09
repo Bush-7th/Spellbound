@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="ItemRegistry" format=3 uid="uid://dounswlrgtiuu"]
+
+[ext_resource type="Script" uid="uid://blgraemtncmtr" path="res://scripts/magic/util/static_modifier_data.gd" id="1_gsgqv"]
+[ext_resource type="Script" uid="uid://d1gr1y3xig5yw" path="res://scripts/magic/modifiers/reselect_targets.gd" id="2_4r8i7"]
+[ext_resource type="Script" uid="uid://ct8045l5fjws2" path="res://scripts/magic/util/item_registry.gd" id="2_verh1"]
+[ext_resource type="Script" uid="uid://d34247fxuonjb" path="res://scripts/magic/modifiers/waterball_cone.gd" id="3_e6l86"]
+[ext_resource type="Script" uid="uid://dg7u6lg05socd" path="res://scripts/magic/util/static_spell_data.gd" id="3_e7caa"]
+[ext_resource type="Script" uid="uid://d211w580ox3i0" path="res://scripts/magic/spells/waterball.gd" id="6_jk6au"]
+[ext_resource type="Texture2D" uid="uid://cvh7lsna4b7yy" path="res://assets/ui/missing.png" id="6_ryrvm"]
+
+[sub_resource type="Resource" id="Resource_4r8i7"]
+script = ExtResource("1_gsgqv")
+id = 11576963319
+constant_name = &"RESELECT_TARGETS"
+icon = ExtResource("6_ryrvm")
+implementation = ExtResource("2_4r8i7")
+
+[sub_resource type="Resource" id="Resource_e6l86"]
+script = ExtResource("1_gsgqv")
+id = 12097048339
+constant_name = &"WATERBALL_CONE"
+icon = ExtResource("6_ryrvm")
+implementation = ExtResource("3_e6l86")
+
+[sub_resource type="Resource" id="Resource_jk6au"]
+script = ExtResource("3_e7caa")
+input = 7
+output = 8
+id = 8170564556
+constant_name = &"WATERBALL"
+icon = ExtResource("6_ryrvm")
+implementation = ExtResource("6_jk6au")
+
+[resource]
+script = ExtResource("2_verh1")
+spells = Array[ExtResource("3_e7caa")]([SubResource("Resource_jk6au")])
+modifiers = Array[ExtResource("1_gsgqv")]([SubResource("Resource_4r8i7"), SubResource("Resource_e6l86")])

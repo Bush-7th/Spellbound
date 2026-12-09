@@ -9,7 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://i2g806ypgtko" path="res://assets/ui/up.png" id="7_fek8h"]
 [ext_resource type="Texture2D" uid="uid://dp6k075wvthrs" path="res://assets/ui/down.png" id="8_hckgv"]
 [ext_resource type="Texture2D" uid="uid://bknoouroc6gco" path="res://assets/ui/cross.png" id="9_hckgv"]
-[ext_resource type="Texture2D" uid="uid://cvh7lsna4b7yy" path="res://assets/ui/missing.png" id="9_mslv5"]
+[ext_resource type="Script" uid="uid://c5m7aaiihjpwv" path="res://scripts/ui/drug_and_drop_slot.gd" id="11_wf5r8"]
+[ext_resource type="Script" uid="uid://dsfc7y40nhq6x" path="res://scripts/debug/spell_builder_sample_inventory.gd" id="12_inventory"]
 
 [node name="SpellBuilderUITest" type="Control" unique_id=1084679501]
 layout_mode = 3
@@ -19,6 +20,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="SampleInventory" type="Node" parent="." unique_id=638672710]
+script = ExtResource("12_inventory")
+
 [node name="Autoscale" type="Panel" parent="." unique_id=466231527]
 layout_mode = 1
 anchors_preset = 15
@@ -26,11 +30,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(3.5555556, 4)
+scale = Vector2(2.6666667, 2.6666667)
 script = ExtResource("1_v7kte")
 metadata/_custom_type_script = "uid://02wdlihbggfv"
 
-[node name="SpellBuilderUIContainer" type="MarginContainer" parent="Autoscale" unique_id=1653401455]
+[node name="SpellBuilderUIContainer" type="MarginContainer" parent="Autoscale" unique_id=1653401455 node_paths=PackedStringArray("inventory")]
 texture_filter = 1
 layout_mode = 0
 offset_right = 40.0
@@ -40,6 +44,8 @@ theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
+script = ExtResource("3_q6732")
+inventory = NodePath("../../SampleInventory")
 
 [node name="SpellBuilderUI" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer" unique_id=110326135]
 texture_filter = 1
@@ -49,13 +55,13 @@ patch_margin_left = 2
 patch_margin_top = 2
 patch_margin_right = 2
 patch_margin_bottom = 2
-script = ExtResource("3_q6732")
 
 [node name="UIContainer" type="HBoxContainer" parent="Autoscale/SpellBuilderUIContainer" unique_id=1894662019]
 texture_filter = 1
 layout_mode = 2
 
 [node name="LayersContainer" type="MarginContainer" parent="Autoscale/SpellBuilderUIContainer/UIContainer" unique_id=1145868290]
+custom_minimum_size = Vector2(155, 185)
 layout_mode = 2
 theme_override_constants/margin_left = 6
 theme_override_constants/margin_top = 6
@@ -74,13 +80,11 @@ theme_override_constants/separation = 2
 
 [node name="Layer0" type="PanelContainer" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer" unique_id=2006195216]
 layout_mode = 2
-size_flags_horizontal = 4
 
 [node name="SpellHBoxContainer" type="HBoxContainer" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0" unique_id=41104636]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 2
-alignment = 1
 
 [node name="Remove" type="Button" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer" unique_id=1462928169]
 layout_mode = 2
@@ -124,9 +128,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("9_mslv5")
 stretch_mode = 3
-metadata/slot_id = Vector2i(0, 0)
+script = ExtResource("11_wf5r8")
 
 [node name="Slot1" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer" unique_id=1481175751]
 custom_minimum_size = Vector2(20, 20)
@@ -148,7 +151,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(0, 1)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(0, 1)
 
 [node name="Slot2" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer" unique_id=1314859802]
 custom_minimum_size = Vector2(20, 20)
@@ -170,7 +175,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(0, 2)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(0, 2)
 
 [node name="Slot4" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer" unique_id=358285520]
 custom_minimum_size = Vector2(20, 20)
@@ -192,7 +199,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(0, 3)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(0, 3)
 
 [node name="Slot5" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer" unique_id=1336300379]
 custom_minimum_size = Vector2(20, 20)
@@ -214,17 +223,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(0, 4)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(0, 4)
 
 [node name="Layer1" type="PanelContainer" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer" unique_id=266213416]
 layout_mode = 2
-size_flags_horizontal = 4
 
 [node name="SpellHBoxContainer" type="HBoxContainer" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1" unique_id=1985636538]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 2
-alignment = 1
 
 [node name="Remove" type="Button" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer" unique_id=1602482258]
 layout_mode = 2
@@ -238,7 +247,6 @@ theme_override_constants/separation = 1
 [node name="Up" type="Button" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer/UpDownBox" unique_id=1073890099]
 layout_mode = 2
 theme = ExtResource("6_i1wo7")
-disabled = true
 icon = ExtResource("7_fek8h")
 icon_alignment = 1
 
@@ -268,7 +276,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(1, 0)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(1, 0)
 
 [node name="Slot1" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer" unique_id=356201590]
 custom_minimum_size = Vector2(20, 20)
@@ -290,7 +300,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(1, 1)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(1, 1)
 
 [node name="Slot2" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer" unique_id=1444133064]
 custom_minimum_size = Vector2(20, 20)
@@ -312,7 +324,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(1, 2)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(1, 2)
 
 [node name="Slot4" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer" unique_id=1643566514]
 custom_minimum_size = Vector2(20, 20)
@@ -334,7 +348,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(1, 3)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(1, 3)
 
 [node name="Slot5" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer" unique_id=1406275110]
 custom_minimum_size = Vector2(20, 20)
@@ -356,17 +372,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(1, 4)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(1, 4)
 
 [node name="Layer2" type="PanelContainer" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer" unique_id=1635172043]
 layout_mode = 2
-size_flags_horizontal = 4
 
 [node name="SpellHBoxContainer" type="HBoxContainer" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2" unique_id=474432058]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 2
-alignment = 1
 
 [node name="Remove" type="Button" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer" unique_id=898955492]
 layout_mode = 2
@@ -380,7 +396,6 @@ theme_override_constants/separation = 1
 [node name="Up" type="Button" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer/UpDownBox" unique_id=515622900]
 layout_mode = 2
 theme = ExtResource("6_i1wo7")
-disabled = true
 icon = ExtResource("7_fek8h")
 icon_alignment = 1
 
@@ -410,7 +425,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(2, 0)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(2, 0)
 
 [node name="Slot1" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer" unique_id=502646542]
 custom_minimum_size = Vector2(20, 20)
@@ -432,7 +449,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(2, 1)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(2, 1)
 
 [node name="Slot2" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer" unique_id=1770950734]
 custom_minimum_size = Vector2(20, 20)
@@ -454,7 +473,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(2, 2)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(2, 2)
 
 [node name="Slot4" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer" unique_id=1987206144]
 custom_minimum_size = Vector2(20, 20)
@@ -476,7 +497,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(2, 3)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(2, 3)
 
 [node name="Slot5" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer" unique_id=1901378565]
 custom_minimum_size = Vector2(20, 20)
@@ -498,17 +521,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(2, 4)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(2, 4)
 
 [node name="Layer3" type="PanelContainer" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer" unique_id=325342142]
 layout_mode = 2
-size_flags_horizontal = 4
 
 [node name="SpellHBoxContainer" type="HBoxContainer" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3" unique_id=1432629216]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 2
-alignment = 1
 
 [node name="Remove" type="Button" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer" unique_id=1623991098]
 layout_mode = 2
@@ -522,7 +545,6 @@ theme_override_constants/separation = 1
 [node name="Up" type="Button" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer/UpDownBox" unique_id=757791972]
 layout_mode = 2
 theme = ExtResource("6_i1wo7")
-disabled = true
 icon = ExtResource("7_fek8h")
 icon_alignment = 1
 
@@ -552,7 +574,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(3, 0)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(3, 0)
 
 [node name="Slot1" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer" unique_id=609484860]
 custom_minimum_size = Vector2(20, 20)
@@ -574,7 +598,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(3, 1)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(3, 1)
 
 [node name="Slot2" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer" unique_id=1351679088]
 custom_minimum_size = Vector2(20, 20)
@@ -596,7 +622,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(3, 2)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(3, 2)
 
 [node name="Slot4" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer" unique_id=1799042034]
 custom_minimum_size = Vector2(20, 20)
@@ -618,7 +646,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(3, 3)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(3, 3)
 
 [node name="Slot5" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer" unique_id=1551239746]
 custom_minimum_size = Vector2(20, 20)
@@ -640,17 +670,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(3, 4)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(3, 4)
 
 [node name="Layer4" type="PanelContainer" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer" unique_id=195454325]
 layout_mode = 2
-size_flags_horizontal = 4
 
 [node name="SpellHBoxContainer" type="HBoxContainer" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4" unique_id=956799589]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 2
-alignment = 1
 
 [node name="Remove" type="Button" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer" unique_id=1338553769]
 layout_mode = 2
@@ -664,13 +694,13 @@ theme_override_constants/separation = 1
 [node name="Up" type="Button" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer/UpDownBox" unique_id=1856822150]
 layout_mode = 2
 theme = ExtResource("6_i1wo7")
-disabled = true
 icon = ExtResource("7_fek8h")
 icon_alignment = 1
 
 [node name="Down" type="Button" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer/UpDownBox" unique_id=1826828068]
 layout_mode = 2
 theme = ExtResource("6_i1wo7")
+disabled = true
 icon = ExtResource("8_hckgv")
 icon_alignment = 1
 
@@ -694,7 +724,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(4, 0)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(4, 0)
 
 [node name="Slot1" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer" unique_id=621018288]
 custom_minimum_size = Vector2(20, 20)
@@ -716,7 +748,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(4, 1)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(4, 1)
 
 [node name="Slot2" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer" unique_id=1067915911]
 custom_minimum_size = Vector2(20, 20)
@@ -738,7 +772,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(4, 2)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(4, 2)
 
 [node name="Slot4" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer" unique_id=1649405566]
 custom_minimum_size = Vector2(20, 20)
@@ -760,7 +796,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(4, 3)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(4, 3)
 
 [node name="Slot5" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer" unique_id=1053577340]
 custom_minimum_size = Vector2(20, 20)
@@ -782,9 +820,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(4, 4)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(4, 4)
 
-[node name="Button" type="Button" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer" unique_id=428107801]
+[node name="AddLayer" type="Button" parent="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer" unique_id=428107801]
+unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("6_i1wo7")
 icon = ExtResource("7_4k7eq")
@@ -799,11 +840,13 @@ theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = 6
 
 [node name="SideContainer" type="VBoxContainer" parent="Autoscale/SpellBuilderUIContainer/UIContainer/SidePanel" unique_id=376694889]
+custom_minimum_size = Vector2(120, 173)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 2
 
 [node name="SpellInfoView" type="PanelContainer" parent="Autoscale/SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer" unique_id=283926046]
+custom_minimum_size = Vector2(120, 54)
 layout_mode = 2
 theme = ExtResource("6_i1wo7")
 theme_type_variation = &"PanelContainerDark"
@@ -834,28 +877,32 @@ patch_margin_top = 4
 patch_margin_right = 4
 patch_margin_bottom = 4
 
-[node name="Icon" type="TextureRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/InfoMarginContainer/InfoContainer/ViewSlot" unique_id=638628695]
+[node name="ViewIcon" type="TextureRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/InfoMarginContainer/InfoContainer/ViewSlot" unique_id=638628695]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+stretch_mode = 3
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Autoscale/SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/InfoMarginContainer/InfoContainer" unique_id=1840448047]
+[node name="ItemDetails" type="RichTextLabel" parent="Autoscale/SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/InfoMarginContainer/InfoContainer" unique_id=1840448047]
+unique_name_in_owner = true
 oversampling_with_scale = 2
 texture_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
+theme = ExtResource("6_i1wo7")
 theme_override_font_sizes/normal_font_size = 6
 theme_override_font_sizes/bold_font_size = 6
 theme_override_font_sizes/bold_italics_font_size = 6
 theme_override_font_sizes/italics_font_size = 6
 theme_override_font_sizes/mono_font_size = 6
-text = "SpellDesc"
 fit_content = true
 
 [node name="ModifierContainer" type="MarginContainer" parent="Autoscale/SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer" unique_id=1264018085]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_constants/margin_left = 2
@@ -886,7 +933,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(-1, 0)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(-1, 0)
 
 [node name="Slot1" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/ModifierContainer/ModifierHBoxContainer" unique_id=278002292]
 custom_minimum_size = Vector2(20, 20)
@@ -906,7 +955,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(-1, 1)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(-1, 1)
 
 [node name="Slot2" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/ModifierContainer/ModifierHBoxContainer" unique_id=366772149]
 custom_minimum_size = Vector2(20, 20)
@@ -926,14 +977,39 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/slot_id = Vector2i(-1, 2)
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(-1, 2)
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Autoscale/SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer" unique_id=1889527937]
+[node name="Slot3" type="NinePatchRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/ModifierContainer/ModifierHBoxContainer" unique_id=1844357357]
+custom_minimum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+texture = ExtResource("2_mrjfa")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="Autoscale/SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/ModifierContainer/ModifierHBoxContainer/Slot3" unique_id=941884266]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("11_wf5r8")
+slot_pos = Vector2i(-1, 3)
+
+[node name="DraftDiagnostic" type="RichTextLabel" parent="Autoscale/SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer" unique_id=1889527937]
+unique_name_in_owner = true
 oversampling_with_scale = 2
 texture_filter = 2
 layout_mode = 2
+theme = ExtResource("6_i1wo7")
 theme_override_font_sizes/normal_font_size = 6
-text = "ModifierDesc"
 fit_content = true
 
 [node name="PanelContainer" type="PanelContainer" parent="Autoscale/SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer" unique_id=504088151]
@@ -941,3 +1017,46 @@ layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("6_i1wo7")
 theme_type_variation = &"PanelContainerDark"
+
+[node name="TabContainer" type="TabContainer" parent="Autoscale/SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/PanelContainer" unique_id=1172714239]
+oversampling_with_scale = 2
+clip_contents = true
+layout_mode = 2
+theme = ExtResource("6_i1wo7")
+current_tab = 0
+tabs_position = 1
+tab_focus_mode = 0
+
+[node name="Spells" type="GridContainer" parent="Autoscale/SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/PanelContainer/TabContainer" unique_id=395142457]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 24)
+layout_mode = 2
+mouse_filter = 0
+columns = 3
+metadata/_tab_index = 0
+metadata/_tab_name = "Spells"
+
+[node name="Modifiers" type="GridContainer" parent="Autoscale/SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/PanelContainer/TabContainer" unique_id=55998126]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(64, 24)
+layout_mode = 2
+mouse_filter = 0
+columns = 3
+metadata/_tab_index = 1
+
+[node name="CraftButton" type="Button" parent="Autoscale/SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer" unique_id=1064241393]
+unique_name_in_owner = true
+oversampling_with_scale = 2
+layout_mode = 2
+theme = ExtResource("6_i1wo7")
+theme_override_font_sizes/font_size = 6
+text = "Craft"
+
+[connection signal="pressed" from="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer/Remove" to="Autoscale/SpellBuilderUIContainer" method="_remove_layer" binds= [0]]
+[connection signal="pressed" from="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer/Remove" to="Autoscale/SpellBuilderUIContainer" method="_remove_layer" binds= [1]]
+[connection signal="pressed" from="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer/Remove" to="Autoscale/SpellBuilderUIContainer" method="_remove_layer" binds= [2]]
+[connection signal="pressed" from="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer/Remove" to="Autoscale/SpellBuilderUIContainer" method="_remove_layer" binds= [3]]
+[connection signal="pressed" from="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer/Remove" to="Autoscale/SpellBuilderUIContainer" method="_remove_layer" binds= [4]]
+[connection signal="pressed" from="Autoscale/SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/AddLayer" to="Autoscale/SpellBuilderUIContainer" method="_add_layer"]
+[connection signal="pressed" from="Autoscale/SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/CraftButton" to="Autoscale/SpellBuilderUIContainer" method="_craft"]

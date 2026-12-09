@@ -1,30 +1,28 @@
 class_name ElementarySpellHolder extends RefCounted
 
-var _script: Script
-var _info: SpellRegister.SpellInfo
+var _definition: StaticSpellData
 
 var _eval: Callable
-var _attributes: Dictionary[SpellRegister.Attribute, Callable] = {}
+var _attributes: Dictionary[SpellTypes.Attribute, Callable] = {}
 var _modifiers: Array[ModifierHolder] = []
 
-var spell_script: Script:
-	get: return _script
-var info: SpellRegister.SpellInfo:
-	get: return _info
+var definition: StaticSpellData:
+	get: return _definition
+var id: int:
+	get: return _definition.id
 var modifiers: Array[ModifierHolder]:
 	get: return _modifiers
 
 ## Configuration is captured once. SpellBuilder owns compatibility and ordering.
-func _init(script: Script, modifiers: Array[ModifierHolder] = []) -> void:
-	assert(script != null, "Spell script required")
-	_script = script
-	_info = script.get(&"info") as SpellRegister.SpellInfo
-	_eval = script.eval
-	_attributes = script.attributes
+func _init(data: StaticSpellData, modifiers: Array[ModifierHolder] = []) -> void:
+	assert(data != null && data.implementation != null, "Spell definition required")
+	_definition = data
+	_eval = data.implementation.eval
+	_attributes = data.implementation.attributes
 	_modifiers = modifiers.duplicate()
 	_modifiers.make_read_only()
 
-func supports_attribute(attribute: SpellRegister.Attribute) -> bool:
+func supports_attribute(attribute: SpellTypes.Attribute) -> bool:
 	return _attributes.has(attribute)
 
 func eval(ctx: BranchContext, allocate_impact: Callable) -> Array[BranchContext]:
@@ -35,8 +33,8 @@ func eval(ctx: BranchContext, allocate_impact: Callable) -> Array[BranchContext]
 	var impact: float = allocate_impact.call()
 	return _eval.call(ctx, impact, values)
 
-func _resolve_attributes(ctx: BranchContext) -> Dictionary[SpellRegister.Attribute, Variant]:
-	var values: Dictionary[SpellRegister.Attribute, Variant] = {}
+func _resolve_attributes(ctx: BranchContext) -> Dictionary[SpellTypes.Attribute, Variant]:
+	var values: Dictionary[SpellTypes.Attribute, Variant] = {}
 	for attribute in _attributes:
 		values[attribute] = _attributes[attribute].call(ctx, null)
 	for modifier in _modifiers:

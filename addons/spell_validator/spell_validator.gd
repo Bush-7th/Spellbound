@@ -63,8 +63,8 @@ static func validation_errors(spell: Script) -> PackedStringArray:
 		if method.args[1].type != TYPE_FLOAT:
 			errors.append("Eval second argument must be float impact")
 		var values: Dictionary = method.args[2]
-		if values.type != TYPE_DICTIONARY || values.hint != PROPERTY_HINT_DICTIONARY_TYPE || values.hint_string != "SpellRegister.Attribute;Variant":
-			errors.append("Eval third argument must be Dictionary[SpellRegister.Attribute, Variant]")
+		if values.type != TYPE_DICTIONARY || values.hint != PROPERTY_HINT_DICTIONARY_TYPE || values.hint_string != "SpellTypes.Attribute;Variant":
+			errors.append("Eval third argument must be Dictionary[SpellTypes.Attribute, Variant]")
 	var result: Dictionary = method['return']
 	if result.type != TYPE_ARRAY || result.hint != PROPERTY_HINT_ARRAY_TYPE || result.hint_string != "BranchContext":
 		errors.append("Eval must return Array[BranchContext]")

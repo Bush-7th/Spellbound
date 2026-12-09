@@ -4,6 +4,7 @@ const MAX_LAYERS := 3
 const MAX_SPELLS_PER_LAYER := 5
 const MAX_MODIFIERS_PER_SPELL := 4
 
+var _registry: ItemRegistry
 var _spell: Spell
 var _layers: Array[Spell.SpellLayer]
 var _errors: Array[ValidationError] = []
@@ -13,7 +14,8 @@ var layer_count: int:
 var errors: Array[ValidationError]:
 	get: return _errors
 
-func _init(spell: Spell = null) -> void:
+func _init(spell: Spell = null, registry: ItemRegistry = null) -> void:
+	_registry = registry if registry != null else ItemRegistry.get_default()
 	_spell = spell if spell != null else Spell.new()
 	_layers = _spell.copy_authored_layers()
 	_validate()
@@ -23,7 +25,6 @@ func get_spells(layer: int) -> Array[ElementarySpellHolder]:
 	spells.make_read_only()
 	return spells
 
-## Edit checks cover indices and capacity. Edits can leave a draft with errors.
 func can_add_layer() -> bool:
 	return layer_count < MAX_LAYERS
 
@@ -37,7 +38,6 @@ func add_layer() -> bool:
 func can_remove_layer(layer: int) -> bool:
 	return layer >= 0 && layer < layer_count
 
-## The removed layer retains its spells and all their modifiers.
 func remove_layer(layer: int) -> Spell.SpellLayer:
 	if !can_remove_layer(layer):
 		return null
@@ -58,10 +58,13 @@ func move_layer(from: int, to: int) -> bool:
 func can_add_spell(layer: int) -> bool:
 	return can_remove_layer(layer) && _layers[layer].spells.size() < MAX_SPELLS_PER_LAYER
 
-func add_spell(layer: int, script: Script) -> bool:
-	if script == null || !can_add_spell(layer):
+func add_spell(layer: int, id: int) -> bool:
+	if !can_add_spell(layer):
 		return false
-	_layers[layer].spells.append(ElementarySpellHolder.new(script))
+	var data := _registry.get_spell(id)
+	if data == null:
+		return false
+	_layers[layer].spells.append(ElementarySpellHolder.new(data))
 	_validate()
 	return true
 
@@ -78,19 +81,24 @@ func remove_spell(layer: int, spell: int) -> ElementarySpellHolder:
 func can_replace_spell(layer: int, spell: int) -> bool:
 	return can_remove_spell(layer, spell)
 
-## Keep the modifiers attached so the author can resolve any new conflicts.
-func replace_spell(layer: int, spell: int, script: Script) -> void:
-	if script == null || !can_replace_spell(layer, spell):
-		return
+func replace_spell(layer: int, spell: int, id: int) -> ElementarySpellHolder:
+	if !can_replace_spell(layer, spell):
+		return null
+	var data := _registry.get_spell(id)
+	if data == null:
+		return null
 	var spells := _layers[layer].spells
-	spells[spell] = ElementarySpellHolder.new(script, spells[spell].modifiers)
+	var removed := spells[spell]
+	spells[spell] = ElementarySpellHolder.new(data)
 	_validate()
+	return removed
 
 func can_move_spell(from_layer: int, from: int, to_layer: int, to: int) -> bool:
 	return can_remove_layer(from_layer) && can_remove_layer(to_layer) && _can_move_entry(
 		_layers[from_layer].spells, from, _layers[to_layer].spells, to, MAX_SPELLS_PER_LAYER, from_layer == to_layer
 	)
 
+## Insert the existing holder at the final destination index, shifting other spells.
 func move_spell(from_layer: int, from: int, to_layer: int, to: int) -> bool:
 	if !can_move_spell(from_layer, from, to_layer, to):
 		return false
@@ -98,12 +106,34 @@ func move_spell(from_layer: int, from: int, to_layer: int, to: int) -> bool:
 	_validate()
 	return true
 
-func can_set_modifiers(layer: int, spell: int, modifiers: Array[ModifierHolder]) -> bool:
-	return can_remove_spell(layer, spell) && modifiers.size() <= MAX_MODIFIERS_PER_SPELL && !modifiers.has(null)
+func can_swap_spells(first_layer: int, first: int, second_layer: int, second: int) -> bool:
+	return can_remove_spell(first_layer, first) && can_remove_spell(second_layer, second)
 
-func set_modifiers(layer: int, spell: int, modifiers: Array[ModifierHolder]) -> bool:
-	if !can_set_modifiers(layer, spell, modifiers):
+func swap_spells(first_layer: int, first: int, second_layer: int, second: int) -> bool:
+	if !can_swap_spells(first_layer, first, second_layer, second):
 		return false
+	var first_spells := _layers[first_layer].spells
+	var second_spells := _layers[second_layer].spells
+	var first_spell := first_spells[first]
+	first_spells[first] = second_spells[second]
+	second_spells[second] = first_spell
+	_validate()
+	return true
+
+func can_set_modifiers(layer: int, spell: int, ids: PackedInt64Array) -> bool:
+	if !can_remove_spell(layer, spell) || ids.size() > MAX_MODIFIERS_PER_SPELL:
+		return false
+	for id in ids:
+		if _registry.get_modifier(id) == null:
+			return false
+	return true
+
+func set_modifiers(layer: int, spell: int, ids: PackedInt64Array) -> bool:
+	if !can_set_modifiers(layer, spell, ids):
+		return false
+	var modifiers: Array[ModifierHolder] = []
+	for id in ids:
+		modifiers.append(ModifierHolder.new(_registry.get_modifier(id)))
 	_store_modifiers(layer, spell, modifiers)
 	_validate()
 	return true
@@ -111,12 +141,17 @@ func set_modifiers(layer: int, spell: int, modifiers: Array[ModifierHolder]) -> 
 func can_add_modifier(layer: int, spell: int) -> bool:
 	return can_remove_spell(layer, spell) && _layers[layer].spells[spell].modifiers.size() < MAX_MODIFIERS_PER_SPELL
 
-func add_modifier(layer: int, spell: int, script: Script) -> bool:
-	if script == null || !can_add_modifier(layer, spell):
+func add_modifier(layer: int, spell: int, id: int) -> bool:
+	if !can_add_modifier(layer, spell):
+		return false
+	var data := _registry.get_modifier(id)
+	if data == null:
 		return false
 	var modifiers := _layers[layer].spells[spell].modifiers.duplicate()
-	modifiers.append(ModifierHolder.new(script))
-	return set_modifiers(layer, spell, modifiers)
+	modifiers.append(ModifierHolder.new(data))
+	_store_modifiers(layer, spell, modifiers)
+	_validate()
+	return true
 
 func can_remove_modifier(layer: int, spell: int, index: int) -> bool:
 	return can_remove_spell(layer, spell) && index >= 0 && index < _layers[layer].spells[spell].modifiers.size()
@@ -133,11 +168,14 @@ func remove_modifier(layer: int, spell: int, index: int) -> ModifierHolder:
 func can_replace_modifier(layer: int, spell: int, index: int) -> bool:
 	return can_remove_modifier(layer, spell, index)
 
-func replace_modifier(layer: int, spell: int, index: int, script: Script) -> void:
-	if script == null || !can_replace_modifier(layer, spell, index):
+func replace_modifier(layer: int, spell: int, index: int, id: int) -> void:
+	if !can_replace_modifier(layer, spell, index):
+		return
+	var data := _registry.get_modifier(id)
+	if data == null:
 		return
 	var modifiers := _layers[layer].spells[spell].modifiers.duplicate()
-	modifiers[index] = ModifierHolder.new(script)
+	modifiers[index] = ModifierHolder.new(data)
 	_store_modifiers(layer, spell, modifiers)
 	_validate()
 
@@ -163,7 +201,7 @@ func move_modifier(from_layer: int, from_spell: int, from: int, to_layer: int, t
 
 func _store_modifiers(layer: int, spell: int, modifiers: Array[ModifierHolder]) -> void:
 	var spells := _layers[layer].spells
-	spells[spell] = ElementarySpellHolder.new(spells[spell].spell_script, modifiers)
+	spells[spell] = ElementarySpellHolder.new(spells[spell].definition, modifiers)
 
 ## 'to' is the final index. Moving to the end of another list uses its size.
 static func _can_move_entry(source: Array, from: int, destination: Array, to: int, capacity: int, same_list: bool) -> bool:
@@ -188,8 +226,6 @@ func _validate() -> void:
 
 static func _validate_spell(holder: ElementarySpellHolder, layer: int, spell: int, issues: Array[ValidationError]) -> void:
 	const Kind = ValidationError.Kind
-	if holder.info == null:
-		issues.append(ValidationError.new(Kind.MISSING_SPELL_INFO, layer, spell))
 	if holder.modifiers.size() > MAX_MODIFIERS_PER_SPELL:
 		issues.append(ValidationError.new(Kind.MODIFIER_COUNT, layer, spell))
 	for index in holder.modifiers.size():
@@ -205,7 +241,7 @@ static func _validate_spell(holder: ElementarySpellHolder, layer: int, spell: in
 				var kind := Kind.EXCLUSIVE_WRITER if policy == Modifier.Composition.EXCLUSIVE else Kind.FINAL_WRITER
 				issues.append(ValidationError.new(kind, layer, spell, index, attribute, conflicts))
 
-static func _conflicting_writers(modifiers: Array[ModifierHolder], index: int, attribute: SpellRegister.Attribute, policy: Modifier.Composition) -> PackedInt32Array:
+static func _conflicting_writers(modifiers: Array[ModifierHolder], index: int, attribute: SpellTypes.Attribute, policy: Modifier.Composition) -> PackedInt32Array:
 	var conflicts := PackedInt32Array()
 	for other in modifiers.size():
 		if other != index && (policy == Modifier.Composition.EXCLUSIVE || other > index) && modifiers[other].attributes.has(attribute):
@@ -233,7 +269,6 @@ class ValidationError extends RefCounted:
 		LAYER_COUNT,
 		SPELL_COUNT,
 		MODIFIER_COUNT,
-		MISSING_SPELL_INFO,
 		UNSUPPORTED_ATTRIBUTE,
 		FINAL_WRITER,
 		EXCLUSIVE_WRITER,
@@ -271,7 +306,7 @@ class ValidationError extends RefCounted:
 	func _to_string() -> String:
 		var location := "Layer %d, spell %d" % [layer_index + 1, spell_index + 1]
 		if modifier_index >= 0:
-			location += ", modifier %d (%s)" % [modifier_index + 1, SpellRegister.Attribute.find_key(attribute)]
+			location += ", modifier %d (%s)" % [modifier_index + 1, SpellTypes.Attribute.find_key(attribute)]
 		match kind:
 			Kind.LAYER_COUNT:
 				return "A spell requires 1 to %d layers" % MAX_LAYERS
@@ -279,8 +314,6 @@ class ValidationError extends RefCounted:
 				return "Layer %d requires 1 to %d spells" % [layer_index + 1, MAX_SPELLS_PER_LAYER]
 			Kind.MODIFIER_COUNT:
 				return "%s allows at most %d modifiers" % [location, MAX_MODIFIERS_PER_SPELL]
-			Kind.MISSING_SPELL_INFO:
-				return "%s requires SpellInfo" % location
 			Kind.UNSUPPORTED_ATTRIBUTE:
 				return "%s writes an unsupported attribute" % location
 			Kind.FINAL_WRITER:
@@ -314,10 +347,10 @@ class LayerOrder:
 			if used & bit:
 				continue
 			var holder := _spells[index]
-			var info := holder.info
+			var info := holder.definition
 			var matches := produced & info.input
 			var next_score := score
-			for field: int in SpellRegister.Field.values():
+			for field: int in SpellTypes.Field.values():
 				if matches & field:
 					next_score += 1
 			_path.append(holder)
