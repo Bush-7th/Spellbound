@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://divifvuhv8kvw" path="res://scripts/magic_table.gd" id="10_tt7v5"]
 [ext_resource type="Script" uid="uid://dhj463ceqyg6l" path="res://scripts/ui/pixel_scaled_control.gd" id="11_ui_scale"]
 [ext_resource type="Texture2D" uid="uid://bw3k1p0m3aikl" path="res://assets/debug/flags.png" id="12_t5w3m"]
-[ext_resource type="Script" path="res://scripts/mission/forest/forest_mission_start.gd" id="13_forest_start"]
+[ext_resource type="Script" uid="uid://brg5f0p5elqsd" path="res://scripts/mission/forest/forest_mission_start.gd" id="13_forest_start"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_odv1g"]
 size = Vector2(48, 16)
@@ -163,9 +163,9 @@ position = Vector2(440, 192)
 collision_layer = 0
 script = ExtResource("13_forest_start")
 
-[node name="Sprite2D" type="Sprite2D" parent="Persistent/Start"]
+[node name="Sprite2D" type="Sprite2D" parent="Persistent/Start" unique_id=693529712]
 texture_filter = 1
 texture = SubResource("AtlasTexture_odv1g")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Persistent/Start"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Persistent/Start" unique_id=1316915536]
 shape = SubResource("RectangleShape2D_forest_start")

@@ -88,6 +88,8 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	if not is_instance_valid(player):
+		player = MissionManager.player
 	health = max_health
 	stamina = max_stamina
 	facing_direction = -1.0 if initial_direction < 0 else 1.0

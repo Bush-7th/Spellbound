@@ -14,6 +14,7 @@ static var _attributes: Dictionary[SpellTypes.Attribute, Callable] = {
 	SpellTypes.Attribute.PROJECTILE_COUNT: func(_ctx: BranchContext, _value: Variant) -> int: return 3,
 	SpellTypes.Attribute.PROJECTILE_SPEED_SCALE: func(_ctx: BranchContext, _value: Variant) -> float: return 1.0,
 	SpellTypes.Attribute.SPAWN_REGION: func(_ctx: BranchContext, _value: Variant) -> int: return SpellTypes.SpawnRegion.STANDARD,
+	SpellTypes.Attribute.DAMAGE: func(_ctx: BranchContext, _value: Variant) -> int: return WaterBall.BASE_DAMAGE,
 }
 static var attributes: Dictionary[SpellTypes.Attribute, Callable]:
 	get: return _attributes
@@ -64,19 +65,19 @@ static func eval(ctx: BranchContext, _impact: float, values: Dictionary[SpellTyp
 		waterball.projectile_size = size
 		waterball.speed_scale = speed
 		waterball.force_scale = values[SpellTypes.Attribute.FORCE_SCALE]
+		waterball.damage = values[SpellTypes.Attribute.DAMAGE]
+		waterball.collision_mask |= ProximitySelector.TARGET_LAYER
 		if target_selector != null:
 			var selection_context := ctx.duplicate()
 			selection_context.anchor = position
 			var selected := target_selector.select(selection_context)
 			waterball.target = selected.front() if not selected.is_empty() else EmptyTarget.TARGET
-			waterball.collision_mask |= ProximitySelector.TARGET_LAYER
 			waterball.lock_rotation = true
 			waterball.continuous_cd = RigidBody2D.CCD_MODE_CAST_SHAPE
 		else:
 			waterball.target = targets.pick_random() if not targets.is_empty() else FixedTarget.new(ctx.anchor + ctx.impulse * 100)
 		parent_node.add_child(waterball)
-		if target_selector != null:
-			waterball.add_collision_exception_with(caster)
+		waterball.add_collision_exception_with(caster)
 		waterball.global_position = position
 		waterball.global_rotation = direction.angle()
 		waterball.reset_physics_interpolation()

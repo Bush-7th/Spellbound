@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cp3eb75l1vy6v" path="res://scripts/character/enemy_character.gd" id="1_enemy"]
 [ext_resource type="BehaviorTree" uid="uid://b45d184hsc4tr" path="res://ai/trees/enemy_behavior.tres" id="2_behavior"]
-[ext_resource type="SpriteFrames" path="res://assets/character/enemy_prototype_frames.tres" id="3_frames"]
+[ext_resource type="SpriteFrames" uid="uid://bxi15r055rkpv" path="res://assets/character/enemy_prototype_frames.tres" id="3_frames"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_enemy"]
 radius = 6.0
@@ -11,7 +11,7 @@ height = 18.0
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_38ino"]
 
 [node name="Enemy" type="CharacterBody2D" unique_id=87869736]
-collision_layer = 4
+collision_layer = 6
 script = ExtResource("1_enemy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=331496635]
