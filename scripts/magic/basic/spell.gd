@@ -7,6 +7,12 @@ var _executions: Array[Execution] = []
 func copy_authored_layers() -> Array[SpellLayer]:
 	return SpellLayer.copy_layers(_authored_layers)
 
+func get_icon() -> Texture2D:
+	for layer in _authored_layers:
+		if !layer.spells.is_empty():
+			return layer.spells[0].definition.icon
+	return null
+
 ## Low-level callers supply an explicit execution order.
 func compile_layers(layers: Array[SpellLayer]) -> void:
 	_compile(layers, layers)

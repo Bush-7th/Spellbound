@@ -5,10 +5,18 @@
 [ext_resource type="Texture2D" uid="uid://cbogv5urnwaxy" path="res://assets/character/vadim.png" id="3_6unfe"]
 [ext_resource type="Texture2D" uid="uid://d1n7pgunep00m" path="res://assets/character/vadimhit.png" id="4_pxja8"]
 [ext_resource type="Script" uid="uid://dwwapfa6t2n65" path="res://scripts/player_hud.gd" id="5_iadup"]
+[ext_resource type="PackedScene" path="res://scenes/magic/selector_shapes/forward_box.tscn" id="6_spawn"]
+[ext_resource type="PackedScene" path="res://scenes/magic/selector_shapes/close_box.tscn" id="7_spawn_close"]
+[ext_resource type="Shader" uid="uid://d0tnt32iye0s4" path="res://assets/shaders/pixelate.gdshader" id="8_liquid"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2gg7n"]
 radius = 6.0
 height = 18.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_liquid"]
+shader = ExtResource("8_liquid")
+shader_parameter/target_resolution = Vector2i(320, 180)
+shader_parameter/max_alpha = 0.5
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eimw5"]
 atlas = ExtResource("2_2vmgx")
@@ -128,6 +136,16 @@ position = Vector2(2.4999995, -1)
 scale = Vector2(0.875, 1.0555555)
 sprite_frames = SubResource("SpriteFrames_vu8nq")
 animation = &"idle"
+
+[node name="SpawnSelectorShape" parent="." instance=ExtResource("6_spawn")]
+
+[node name="CloseSpawnSelectorShape" parent="." instance=ExtResource("7_spawn_close")]
+
+[node name="LiquidCanvas" type="CanvasGroup" parent="."]
+unique_name_in_owner = true
+top_level = true
+material = SubResource("ShaderMaterial_liquid")
+use_mipmaps = true
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=589988617 node_paths=PackedStringArray("player", "health_bar", "stamina_bar")]
 script = ExtResource("5_iadup")

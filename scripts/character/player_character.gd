@@ -4,6 +4,10 @@ extends Character
 signal health_changed(current: int, maximum: int)
 signal stamina_changed(current: float, maximum: float)
 
+const CAST_IMPACT := 10.0
+const CAST_IMPULSE := 100.0
+
+@export var spell_editor: Control
 @export var max_stamina: float = 100.0
 @export var stamina_regeneration_delay: float = 3.0
 @export var stamina_regeneration: float = 20.0
@@ -55,8 +59,12 @@ var dodge_cooldown_timer: float = 0.0
 
 var _last_grounded_time: float = -INF
 var _input_buffer: InputBuffer = InputBuffer.new([&"jump"])
+var _queued_spell_casts: Array[PlayerInventory.SpellSlot] = []
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var _forward_spawn_region: Area2D = $SpawnSelectorShape
+@onready var _forward_spawn_shape: CollisionShape2D = $SpawnSelectorShape/Shape
+@onready var _close_spawn_shape: CollisionShape2D = $CloseSpawnSelectorShape/Shape
 
 
 func _ready() -> void:
@@ -65,6 +73,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_cast_queued_spells()
 	var current_time: float = SceneClock.time
 
 	up_direction = _get_up_direction()
@@ -103,6 +112,48 @@ func _physics_process(delta: float) -> void:
 		_try_jump(current_time)
 
 	_update_animation(direction)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _spell_editor_is_open():
+		return
+	if event.is_action_pressed(&"trigger_primary"):
+		_queued_spell_casts.append(PlayerInventory.SpellSlot.PRIMARY)
+	elif event.is_action_pressed(&"trigger_secondary"):
+		_queued_spell_casts.append(PlayerInventory.SpellSlot.SECONDARY)
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+
+func _spell_editor_is_open() -> bool:
+	return is_instance_valid(spell_editor) && spell_editor.is_visible_in_tree()
+
+
+func _cast_queued_spells() -> void:
+	if _queued_spell_casts.is_empty():
+		return
+	if !_spell_editor_is_open():
+		for slot in _queued_spell_casts:
+			var spell := PlayerData.get_equipped_spell(slot)
+			if spell != null:
+				var context := CastContext.new()
+				context.init(self, global_position, Vector2(facing_direction * CAST_IMPULSE, 0), CAST_IMPACT)
+				spell.eval(context)
+	_queued_spell_casts.clear()
+
+
+func get_free_space_region(kind: SpellTypes.SpawnRegion, anchor: Vector2, direction: Vector2, clearance: float, count: int) -> CollisionShape2D:
+	if kind == SpellTypes.SpawnRegion.CLOSE:
+		var rectangle := _close_spawn_shape.shape as RectangleShape2D
+		# Extend the close region upward so a grounded cast can clear floor tiles.
+		rectangle.size.y = 8.0 + clearance * (2.0 + 2.2 * (count - 1))
+		var center := anchor + up_direction * clearance + direction * (20.0 + clearance)
+		_close_spawn_shape.global_transform = Transform2D(direction.angle(), center)
+		return _close_spawn_shape
+	assert(kind == SpellTypes.SpawnRegion.STANDARD, "Unsupported spawn region")
+	_forward_spawn_region.global_transform = Transform2D(direction.angle(), anchor)
+	return _forward_spawn_shape
 
 
 # Гравитация и вертикальная скорость

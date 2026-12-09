@@ -1,0 +1,171 @@
+[gd_scene format=4 uid="uid://dp3cr3vb5o7yt"]
+
+[ext_resource type="Texture2D" uid="uid://bxc3w2e14i07t" path="res://assets/Background/Background_forest_1.png" id="1_7aqh4"]
+[ext_resource type="TileSet" uid="uid://c0rij18w04m8p" path="res://assets/tileset/tileset.tres" id="1_wk8fr"]
+[ext_resource type="Texture2D" uid="uid://bluvb8ubcfsmf" path="res://assets/Background/Background_forest_2.png" id="2_crmxo"]
+[ext_resource type="Texture2D" uid="uid://o6sp3qdi02an" path="res://assets/Background/Foreground_forest_1.png" id="3_nawe8"]
+[ext_resource type="Script" uid="uid://d3p1chel7ea8a" path="res://scripts/main_director.gd" id="5_40kdf"]
+[ext_resource type="TileSet" uid="uid://pbo42h6wy744" path="res://assets/tileset/camp_tileset.tres" id="5_nawe8"]
+[ext_resource type="Script" uid="uid://cwsfe1kyp28jm" path="res://scripts/camera_2d.gd" id="6_tt7v5"]
+[ext_resource type="PackedScene" uid="uid://c47xpswhni7vt" path="res://scenes/player_character.tscn" id="7_player"]
+[ext_resource type="PackedScene" uid="uid://5slecdwgl4k" path="res://scenes/ui/spellbuilder.tscn" id="9_40kdf"]
+[ext_resource type="Script" uid="uid://divifvuhv8kvw" path="res://scripts/magic_table.gd" id="10_tt7v5"]
+[ext_resource type="Script" uid="uid://dhj463ceqyg6l" path="res://scripts/ui/pixel_scaled_control.gd" id="11_ui_scale"]
+[ext_resource type="Texture2D" uid="uid://bw3k1p0m3aikl" path="res://assets/debug/flags.png" id="12_t5w3m"]
+[ext_resource type="Script" path="res://scripts/mission/forest/forest_mission_start.gd" id="13_forest_start"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_odv1g"]
+size = Vector2(48, 16)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_odv1g"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_xqowg"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odv1g"]
+atlas = ExtResource("12_t5w3m")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_forest_start"]
+size = Vector2(24, 40)
+
+[node name="Camp" type="Node2D" unique_id=160476235]
+
+[node name="Background2" type="Node2D" parent="." unique_id=2038913653]
+
+[node name="Background_0 Parallax" type="Parallax2D" parent="Background2" unique_id=1674373793]
+scroll_scale = Vector2(0.1, 1)
+repeat_size = Vector2(500, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="Background2/Background_0 Parallax" unique_id=77576099]
+texture_filter = 1
+position = Vector2(250, 150)
+texture = ExtResource("1_7aqh4")
+
+[node name="Background_1 Parallax" type="Parallax2D" parent="Background2" unique_id=1863571018]
+scroll_scale = Vector2(0.2, 1)
+repeat_size = Vector2(500, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="Background2/Background_1 Parallax" unique_id=1150058208]
+texture_filter = 1
+position = Vector2(250, 150)
+texture = ExtResource("1_7aqh4")
+
+[node name="Background_2 Parallax" type="Parallax2D" parent="Background2" unique_id=362812378]
+scroll_scale = Vector2(0.3, 1)
+repeat_size = Vector2(500, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="Background2/Background_2 Parallax" unique_id=680122499]
+texture_filter = 1
+position = Vector2(250, 150)
+texture = ExtResource("2_crmxo")
+
+[node name="Foreground Parallax" type="Parallax2D" parent="Background2" unique_id=1229058648]
+scroll_scale = Vector2(0.5, 1)
+repeat_size = Vector2(500, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="Background2/Foreground Parallax" unique_id=72747606]
+texture_filter = 1
+position = Vector2(250, 150)
+texture = ExtResource("3_nawe8")
+
+[node name="Tileset" type="Node2D" parent="." unique_id=1169069906]
+
+[node name="Background" type="TileMapLayer" parent="Tileset" unique_id=753927115]
+texture_filter = 1
+tile_set = ExtResource("1_wk8fr")
+occlusion_enabled = false
+collision_enabled = false
+navigation_enabled = false
+
+[node name="Physics" type="TileMapLayer" parent="Tileset" unique_id=351696740]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAABEAAAACAAQAAAAAABIAAAACAAQAAAABABIAAAACAAQAAAABABEAAAACAAQAAAACABEAAAACAAQAAAADABEAAAACAAQAAAAEABEAAAACAAQAAAAFABEAAAACAAQAAAAGABEAAAACAAQAAAAHABEAAAACAAQAAAAIABEAAAACAAQAAAAJABEAAAACAAQAAAAJABIAAAACAAQAAAAIABIAAAACAAQAAAAHABIAAAACAAQAAAAGABIAAAACAAQAAAAFABIAAAACAAQAAAAEABIAAAACAAQAAAADABIAAAACAAQAAAACABIAAAACAAQAAAABABAAAAACAAMAAAACABAAAAACAAMAAAADABAAAAACAAMAAAAEABAAAAACAAMAAAAFABAAAAACAAMAAAAGABAAAAACAAMAAAAHABAAAAACAAMAAAAHAA8AAAACAAIAAAAGAA8AAAABAAIAAAAFAA8AAAABAAIAAAAEAA8AAAADAAIAAAADAA8AAAABAAIAAAACAA8AAAAIAAIAAAABAA8AAAAHAAIAAAAAAA8AAAADAAQAAAAAABAAAAADAAUAAAAHAA4AAAADAAEAAAAGAA4AAAACAAEAAAAFAA4AAAADAAEAAAAEAA4AAAACAAEAAAADAA4AAAACAAEAAAACAA4AAAAIAAEAAAABAA4AAAAHAAEAAAAAAA4AAAALAAIAAFAKABEAAAACAAQAAAAKABIAAAACAAQAAAALABEAAAACAAQAAAAMABEAAAACAAQAAAANABEAAAACAAQAAAARABEAAAACAAQAAAARABIAAAACAAQAAAAQABEAAAACAAQAAAAQABIAAAACAAQAAAAPABIAAAACAAQAAAAOABIAAAACAAQAAAANABIAAAACAAQAAAAMABIAAAACAAQAAAALABIAAAACAAQAAAAOAA8AAAACAAIAAAANAA8AAAABAAIAAAAOABEAAAACAAQAAAAPABEAAAACAAQAAAD+/wYAAAACAAQAAAD//wYAAAADAAEAAAAAAAYAAAAEAAEAAAD+/wcAAAACAAQAAAD//wcAAAADAAQAAAAAAAcAAAAEAAIAAAD+/wgAAAACAAQAAAD//wgAAAADAAQAAAAAAAgAAAAEAAQAAAD+/wkAAAACAAQAAAD//wkAAAADAAQAAAAAAAkAAAAEAAUAAAD+/woAAAACAAQAAAD//woAAAADAAQAAAAAAAoAAAAEAAYAAAD//wsAAAADAAUAAAAAAAsAAAADAAMAAAABAAsAAAAEAAQAAAD//wwAAAACAAQAAAAAAAwAAAALAAQAAFABAAwAAAALAAIAACD//w0AAAACAAQAAAAAAA0AAAAKAAIAAFABAA0AAAAKAAEAAAABAAoAAAAEAAIAAAABAAkAAAAEAAEAAAD//w4AAAACAAQAAAD//w8AAAACAAQAAAD//xAAAAACAAQAAAD//xEAAAACAAQAAAD+/wsAAAACAAQAAAD+/wwAAAACAAQAAAD+/w0AAAACAAQAAAD+/w4AAAACAAQAAAD+/w8AAAACAAQAAAD+/xAAAAACAAQAAAD+/xEAAAACAAQAAAD9/xEAAAACAAQAAAD9/xIAAAACAAQAAAD9/wYAAAACAAQAAAD9/wcAAAACAAQAAAD9/wgAAAACAAQAAAD9/wkAAAACAAQAAAD9/woAAAACAAQAAAD9/wsAAAACAAQAAAD9/wwAAAACAAQAAAD9/w0AAAACAAQAAAD9/w4AAAACAAQAAAD9/w8AAAACAAQAAAD9/xAAAAACAAQAAAD+/xIAAAACAAQAAAD//xIAAAACAAQAAAAIAA4AAAABAAEAAAAIAA8AAAABAAIAAAAJAA4AAAAGAAEAAAAJAA8AAAACAAIAAAAKAA4AAAAIAAEAAAAKAA8AAAABAAIAAAALAA4AAAACAAEAAAALAA8AAAACAAIAAAAMAA4AAAADAAEAAAAMAA8AAAADAAIAAAANAA4AAAABAAEAAAAOAA4AAAACAAEAAAAPAA4AAAABAAEAAAAPAA8AAAABAAIAAAAQAA4AAAACAAEAAAAQAA8AAAACAAIAAAARAA4AAAADAAEAAAARAA8AAAADAAIAAAAUAAwAAAAGAAAAAAAUAA0AAAAGAAEAAAAUAA4AAAAGAAIAAAAVAAwAAAAMAAAAAAAVAA0AAAAHAAEAAAAVAA4AAAAHAAIAAAAWAAwAAAANAAAAAAAWAA0AAAAIAAEAAAAWAA4AAAAIAAIAAAASAA0AAAAAAAEAAAASAA4AAAAFAAEAAAATAA0AAAABAAEAAAATAA4AAAABAAIAAAASAA8AAAAAAAYAAAACAA0AAAALAAEAAAACAAwAAAALAAAAAAAIABAAAAACAAMAAAAJABAAAAACAAMAAAAKABAAAAACAAMAAAALABAAAAACAAMAAAAMABAAAAACAAMAAAANABAAAAACAAMAAAAOABAAAAACAAMAAAAPABAAAAACAAMAAAAQABAAAAACAAMAAAARABAAAAACAAMAAAASABAAAAACAAMAAAAUAA8AAAACAAMAAAAVAA8AAAACAAMAAAAWAA8AAAACAAMAAAATABAAAAABAAUAAAATAA8AAAABAAMAAAAKAA0AAAAOAAAAAAAJAA0AAAAJAAAAAAABAAgAAAAEAAAAAAAPAA0AAAAEAAAAAAAMAA0AAAABAAAAAAANAA0AAAACAAAAAAAOAA0AAAADAAAAAAAEAA0AAAABAAAAAAAFAA0AAAACAAAAAAAGAA0AAAADAAAAAAAIAA0AAAABAAAAAAAHAA0AAAABAAAAAAADAA0AAAABAAAAAAAXAA0AAAAGAAEAAAAYAA0AAAAHAAEAAAAZAA0AAAAHAAEAAAAaAA0AAAAHAAEAAAAbAA0AAAAHAAEAAAAcAA0AAAAHAAEAAAAdAA0AAAAHAAEAAAAeAA0AAAAIAAEAAAAfAA0AAAADAAEAAAAXAA4AAAAGAAIAAAAeAA4AAAAIAAIAAAAYAA4AAAAKAAIAAAAZAA4AAAAHAAIAAAAaAA4AAAAKAAIAAAAbAA4AAAAKAAIAAAAcAA4AAAAHAAIAAAAdAA4AAAAKAAIAAAAXAA8AAAACAAMAAAAYAA8AAAACAAMAAAAZAA8AAAACAAMAAAAaAA8AAAACAAMAAAAbAA8AAAACAAMAAAAcAA8AAAACAAMAAAAdAA8AAAACAAMAAAAeAA8AAAACAAMAAAAfAA8AAAACAAMAAAAfAA4AAAACAAIAAAAUABEAAAACAAQAAAAVABEAAAACAAQAAAAWABEAAAACAAQAAAAXABEAAAACAAQAAAAYABEAAAACAAQAAAAZABEAAAACAAQAAAAaABEAAAACAAQAAAAbABEAAAACAAQAAAAcABEAAAACAAQAAAAdABEAAAACAAQAAAAeABEAAAACAAQAAAAeABIAAAACAAQAAAAdABIAAAACAAQAAAAcABIAAAACAAQAAAAbABIAAAACAAQAAAAaABIAAAACAAQAAAAZABIAAAACAAQAAAAYABIAAAACAAQAAAAXABIAAAACAAQAAAAWABIAAAACAAQAAAAVABIAAAACAAQAAAAUABIAAAACAAQAAAATABIAAAACAAQAAAASABIAAAACAAQAAAASABEAAAACAAQAAAATABEAAAACAAQAAAAUABAAAAACAAQAAAAVABAAAAACAAQAAAAWABAAAAACAAQAAAAXABAAAAACAAQAAAAYABAAAAACAAQAAAAZABAAAAACAAQAAAAaABAAAAACAAQAAAAbABAAAAACAAQAAAAcABAAAAACAAQAAAAdABAAAAACAAQAAAAeABAAAAACAAQAAAAfABEAAAACAAQAAAAgABEAAAACAAQAAAAfABAAAAACAAQAAAAfABIAAAACAAQAAAAcAAwAAAAGAAAAAAAdAAwAAAALAAAAAAAYAAwAAAAJAAAAAAAZAAwAAAAOAAAAAAAAAAUAAAAEAAAAAAD//wUAAAACAAAAAAA=")
+tile_set = ExtResource("1_wk8fr")
+
+[node name="Camp" type="TileMapLayer" parent="Tileset" unique_id=1018358611]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAEAA0AAAAAAAIAAAAMAA0AAAAAAAAAAAA=")
+tile_set = ExtResource("5_nawe8")
+
+[node name="Foreground" type="TileMapLayer" parent="Tileset" unique_id=1391676584]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAADAA0AAAADAAAAAAAEAA0AAAABAAAAAAAFAA0AAAACAAAAAAAGAA0AAAADAAAAAAAHAA0AAAAEAAAAAAA=")
+tile_set = ExtResource("1_wk8fr")
+occlusion_enabled = false
+collision_enabled = false
+navigation_enabled = false
+
+[node name="Persistent" type="Node2D" parent="." unique_id=173762211]
+
+[node name="CameraDirector" type="Node2D" parent="Persistent" unique_id=1580602593]
+script = ExtResource("5_40kdf")
+bounds = Rect2(0, 0, 500, 300)
+metadata/_custom_type_script = "uid://d3p1chel7ea8a"
+
+[node name="GameCamera" type="Camera2D" parent="Persistent" unique_id=1075547032 node_paths=PackedStringArray("player", "default_director")]
+position = Vector2(88, 208)
+script = ExtResource("6_tt7v5")
+player = NodePath("../PlayerCharacter")
+default_director = NodePath("../CameraDirector")
+metadata/_custom_type_script = "uid://cwsfe1kyp28jm"
+
+[node name="PlayerCharacter" parent="Persistent" unique_id=1346365374 node_paths=PackedStringArray("spell_editor") instance=ExtResource("7_player")]
+position = Vector2(88, 208)
+spell_editor = NodePath("../SpellBuilderLayer/SpellBuilderLayout")
+
+[node name="SpellBuilderLayer" type="CanvasLayer" parent="Persistent" unique_id=887397341]
+layer = 2
+
+[node name="SpellBuilderLayout" type="Control" parent="Persistent/SpellBuilderLayer" unique_id=2005130817]
+process_mode = 3
+visible = false
+oversampling_with_scale = 2
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+script = ExtResource("11_ui_scale")
+
+[node name="Autoscale" parent="Persistent/SpellBuilderLayer/SpellBuilderLayout" unique_id=889121867 instance=ExtResource("9_40kdf")]
+texture_filter = 1
+layout_mode = 1
+scale = Vector2(1, 1)
+
+[node name="MagicTable" type="Area2D" parent="Persistent" unique_id=1985160160 node_paths=PackedStringArray("ui", "spell_builder")]
+script = ExtResource("10_tt7v5")
+ui = NodePath("../SpellBuilderLayer/SpellBuilderLayout")
+spell_builder = NodePath("../SpellBuilderLayer/SpellBuilderLayout/Autoscale/SpellBuilderUIContainer")
+metadata/_custom_type_script = "uid://divifvuhv8kvw"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Persistent/MagicTable" unique_id=229538208]
+position = Vector2(216, 216)
+shape = SubResource("RectangleShape2D_odv1g")
+
+[node name="WorldBoundary" type="StaticBody2D" parent="Persistent" unique_id=259715258]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Persistent/WorldBoundary" unique_id=1959477198]
+shape = SubResource("WorldBoundaryShape2D_odv1g")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Persistent/WorldBoundary" unique_id=589994791]
+position = Vector2(504, 0)
+shape = SubResource("WorldBoundaryShape2D_xqowg")
+
+[node name="Start" type="Area2D" parent="Persistent" unique_id=1338920618]
+position = Vector2(440, 192)
+collision_layer = 0
+script = ExtResource("13_forest_start")
+
+[node name="Sprite2D" type="Sprite2D" parent="Persistent/Start"]
+texture_filter = 1
+texture = SubResource("AtlasTexture_odv1g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Persistent/Start"]
+shape = SubResource("RectangleShape2D_forest_start")

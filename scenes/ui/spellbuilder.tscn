@@ -1,0 +1,1124 @@
+[gd_scene format=3 uid="uid://5slecdwgl4k"]
+
+[ext_resource type="Script" uid="uid://02wdlihbggfv" path="res://scripts/ui/autoscale.gd" id="1_wci31"]
+[ext_resource type="Theme" uid="uid://crahj84attmi4" path="res://assets/ui/ui.theme" id="2_ms0qc"]
+[ext_resource type="Script" uid="uid://ddr6xtwuyjxnq" path="res://scripts/ui/spell_builder_ui.gd" id="3_envvi"]
+[ext_resource type="Texture2D" uid="uid://gthsljcs1sld" path="res://assets/ui/panel.png" id="4_ykmif"]
+[ext_resource type="Texture2D" uid="uid://bknoouroc6gco" path="res://assets/ui/cross.png" id="5_0w2jl"]
+[ext_resource type="Texture2D" uid="uid://i2g806ypgtko" path="res://assets/ui/up.png" id="6_b7bhl"]
+[ext_resource type="Texture2D" uid="uid://dp6k075wvthrs" path="res://assets/ui/down.png" id="7_4wux1"]
+[ext_resource type="Texture2D" uid="uid://bskoqddiasobt" path="res://assets/ui/slot_frame2.png" id="8_luebr"]
+[ext_resource type="Script" uid="uid://c5m7aaiihjpwv" path="res://scripts/ui/drug_and_drop_slot.gd" id="9_wrloo"]
+[ext_resource type="Texture2D" uid="uid://54tsxogxwomc" path="res://assets/ui/plus.png" id="10_g5kie"]
+
+[node name="Autoscale" type="Panel" unique_id=889121867]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.6666667, 2.6666667)
+theme = ExtResource("2_ms0qc")
+script = ExtResource("1_wci31")
+metadata/_custom_type_script = "uid://02wdlihbggfv"
+
+[node name="SpellBuilderUIContainer" type="MarginContainer" parent="." unique_id=1889853095 node_paths=PackedStringArray("primary_slot", "secondary_slot")]
+texture_filter = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("2_ms0qc")
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+script = ExtResource("3_envvi")
+primary_slot = NodePath("UIContainer/Equipped/EquippedContainer/Primary/Icon")
+secondary_slot = NodePath("UIContainer/Equipped/EquippedContainer/Secondary/Icon")
+
+[node name="SpellBuilderUI" type="NinePatchRect" parent="SpellBuilderUIContainer" unique_id=1419467284]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("4_ykmif")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="UIContainer" type="HBoxContainer" parent="SpellBuilderUIContainer" unique_id=380520015]
+texture_filter = 1
+layout_mode = 2
+
+[node name="LayersContainer" type="MarginContainer" parent="SpellBuilderUIContainer/UIContainer" unique_id=738651906]
+custom_minimum_size = Vector2(155, 185)
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 6
+
+[node name="Layers" type="PanelContainer" parent="SpellBuilderUIContainer/UIContainer/LayersContainer" unique_id=1670446161]
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+theme_type_variation = &"PanelContainerDark"
+
+[node name="LayersVBoxContainer" type="VBoxContainer" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers" unique_id=1071162350]
+clip_contents = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Layer0" type="PanelContainer" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer" unique_id=373992245]
+layout_mode = 2
+
+[node name="SpellHBoxContainer" type="HBoxContainer" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0" unique_id=2147083320]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 2
+
+[node name="Remove" type="Button" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer" unique_id=1563347758]
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+icon = ExtResource("5_0w2jl")
+
+[node name="UpDownBox" type="VBoxContainer" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer" unique_id=757724721]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="Up" type="Button" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer/UpDownBox" unique_id=2051191600]
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+disabled = true
+icon = ExtResource("6_b7bhl")
+icon_alignment = 1
+
+[node name="Down" type="Button" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer/UpDownBox" unique_id=744730107]
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+icon = ExtResource("7_4wux1")
+icon_alignment = 1
+
+[node name="Slot0" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer" unique_id=143782202]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer/Slot0" unique_id=934711963]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+
+[node name="Slot1" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer" unique_id=1423953809]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer/Slot1" unique_id=2084945633]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(0, 1)
+
+[node name="Slot2" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer" unique_id=483981605]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer/Slot2" unique_id=99519387]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(0, 2)
+
+[node name="Slot4" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer" unique_id=1700050002]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer/Slot4" unique_id=2125886966]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(0, 3)
+
+[node name="Slot5" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer" unique_id=1164846568]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer/Slot5" unique_id=1403986596]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(0, 4)
+
+[node name="Layer1" type="PanelContainer" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer" unique_id=1088709919]
+layout_mode = 2
+
+[node name="SpellHBoxContainer" type="HBoxContainer" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1" unique_id=685434403]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 2
+
+[node name="Remove" type="Button" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer" unique_id=1829185612]
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+icon = ExtResource("5_0w2jl")
+
+[node name="UpDownBox" type="VBoxContainer" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer" unique_id=1795631484]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="Up" type="Button" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer/UpDownBox" unique_id=1319922566]
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+icon = ExtResource("6_b7bhl")
+icon_alignment = 1
+
+[node name="Down" type="Button" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer/UpDownBox" unique_id=591406306]
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+icon = ExtResource("7_4wux1")
+icon_alignment = 1
+
+[node name="Slot0" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer" unique_id=560166534]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer/Slot0" unique_id=926559195]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(1, 0)
+
+[node name="Slot1" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer" unique_id=1931857701]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer/Slot1" unique_id=1202610844]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(1, 1)
+
+[node name="Slot2" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer" unique_id=1068663455]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer/Slot2" unique_id=1399383042]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(1, 2)
+
+[node name="Slot4" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer" unique_id=324816032]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer/Slot4" unique_id=2119461351]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(1, 3)
+
+[node name="Slot5" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer" unique_id=179700673]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer/Slot5" unique_id=1633695316]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(1, 4)
+
+[node name="Layer2" type="PanelContainer" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer" unique_id=2072675363]
+layout_mode = 2
+
+[node name="SpellHBoxContainer" type="HBoxContainer" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2" unique_id=812244385]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 2
+
+[node name="Remove" type="Button" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer" unique_id=677480729]
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+icon = ExtResource("5_0w2jl")
+
+[node name="UpDownBox" type="VBoxContainer" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer" unique_id=195582297]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="Up" type="Button" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer/UpDownBox" unique_id=411797141]
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+icon = ExtResource("6_b7bhl")
+icon_alignment = 1
+
+[node name="Down" type="Button" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer/UpDownBox" unique_id=1739849784]
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+icon = ExtResource("7_4wux1")
+icon_alignment = 1
+
+[node name="Slot0" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer" unique_id=1394448178]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer/Slot0" unique_id=1699966926]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(2, 0)
+
+[node name="Slot1" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer" unique_id=1669985023]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer/Slot1" unique_id=1630980943]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(2, 1)
+
+[node name="Slot2" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer" unique_id=138969673]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer/Slot2" unique_id=1879484137]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(2, 2)
+
+[node name="Slot4" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer" unique_id=975340116]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer/Slot4" unique_id=1338788303]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(2, 3)
+
+[node name="Slot5" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer" unique_id=1300542915]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer/Slot5" unique_id=1579338846]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(2, 4)
+
+[node name="Layer3" type="PanelContainer" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer" unique_id=66515588]
+layout_mode = 2
+
+[node name="SpellHBoxContainer" type="HBoxContainer" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3" unique_id=1735984131]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 2
+
+[node name="Remove" type="Button" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer" unique_id=1655053355]
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+icon = ExtResource("5_0w2jl")
+
+[node name="UpDownBox" type="VBoxContainer" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer" unique_id=1611653440]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="Up" type="Button" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer/UpDownBox" unique_id=1142675944]
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+icon = ExtResource("6_b7bhl")
+icon_alignment = 1
+
+[node name="Down" type="Button" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer/UpDownBox" unique_id=1413023395]
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+icon = ExtResource("7_4wux1")
+icon_alignment = 1
+
+[node name="Slot0" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer" unique_id=1287659451]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer/Slot0" unique_id=943508170]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(3, 0)
+
+[node name="Slot1" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer" unique_id=2024013782]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer/Slot1" unique_id=844429942]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(3, 1)
+
+[node name="Slot2" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer" unique_id=219785101]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer/Slot2" unique_id=1791256116]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(3, 2)
+
+[node name="Slot4" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer" unique_id=1952577478]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer/Slot4" unique_id=266842560]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(3, 3)
+
+[node name="Slot5" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer" unique_id=587228529]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer/Slot5" unique_id=1967495759]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(3, 4)
+
+[node name="Layer4" type="PanelContainer" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer" unique_id=1669508008]
+layout_mode = 2
+
+[node name="SpellHBoxContainer" type="HBoxContainer" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4" unique_id=502580275]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 2
+
+[node name="Remove" type="Button" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer" unique_id=264962201]
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+icon = ExtResource("5_0w2jl")
+
+[node name="UpDownBox" type="VBoxContainer" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer" unique_id=1561343530]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="Up" type="Button" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer/UpDownBox" unique_id=1584290631]
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+icon = ExtResource("6_b7bhl")
+icon_alignment = 1
+
+[node name="Down" type="Button" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer/UpDownBox" unique_id=1197871003]
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+disabled = true
+icon = ExtResource("7_4wux1")
+icon_alignment = 1
+
+[node name="Slot0" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer" unique_id=1854680477]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer/Slot0" unique_id=1672781056]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(4, 0)
+
+[node name="Slot1" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer" unique_id=1157034947]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer/Slot1" unique_id=991417278]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(4, 1)
+
+[node name="Slot2" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer" unique_id=59164884]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer/Slot2" unique_id=1836363042]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(4, 2)
+
+[node name="Slot4" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer" unique_id=1089099938]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer/Slot4" unique_id=281460934]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(4, 3)
+
+[node name="Slot5" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer" unique_id=730252291]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer/Slot5" unique_id=2035988677]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(4, 4)
+
+[node name="AddLayer" type="Button" parent="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer" unique_id=1865576895]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+icon = ExtResource("10_g5kie")
+icon_alignment = 1
+
+[node name="SidePanel" type="MarginContainer" parent="SpellBuilderUIContainer/UIContainer" unique_id=115786987]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 6
+
+[node name="SideContainer" type="VBoxContainer" parent="SpellBuilderUIContainer/UIContainer/SidePanel" unique_id=1959232927]
+custom_minimum_size = Vector2(120, 173)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="SpellInfoView" type="PanelContainer" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer" unique_id=502317994]
+custom_minimum_size = Vector2(120, 54)
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+theme_type_variation = &"PanelContainerDark"
+
+[node name="ContentContainer" type="VBoxContainer" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView" unique_id=1547916420]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="InfoMarginContainer" type="MarginContainer" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer" unique_id=1811119426]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="InfoContainer" type="HBoxContainer" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/InfoMarginContainer" unique_id=1629785641]
+layout_mode = 2
+
+[node name="ViewSlot" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/InfoMarginContainer/InfoContainer" unique_id=422210117]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="ViewIcon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/InfoMarginContainer/InfoContainer/ViewSlot" unique_id=1853657796]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+
+[node name="ItemDetails" type="RichTextLabel" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/InfoMarginContainer/InfoContainer" unique_id=2078808847]
+unique_name_in_owner = true
+oversampling_with_scale = 2
+texture_filter = 2
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_ms0qc")
+theme_override_font_sizes/normal_font_size = 6
+theme_override_font_sizes/bold_font_size = 6
+theme_override_font_sizes/bold_italics_font_size = 6
+theme_override_font_sizes/italics_font_size = 6
+theme_override_font_sizes/mono_font_size = 6
+fit_content = true
+
+[node name="ModifierContainer" type="MarginContainer" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer" unique_id=437757492]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="ModifierHBoxContainer" type="HBoxContainer" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/ModifierContainer" unique_id=1409157820]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Slot0" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/ModifierContainer/ModifierHBoxContainer" unique_id=1499952747]
+custom_minimum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/ModifierContainer/ModifierHBoxContainer/Slot0" unique_id=851124407]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(-1, 0)
+
+[node name="Slot1" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/ModifierContainer/ModifierHBoxContainer" unique_id=1534245875]
+custom_minimum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/ModifierContainer/ModifierHBoxContainer/Slot1" unique_id=1032119754]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(-1, 1)
+
+[node name="Slot2" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/ModifierContainer/ModifierHBoxContainer" unique_id=384916250]
+custom_minimum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/ModifierContainer/ModifierHBoxContainer/Slot2" unique_id=2021802700]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(-1, 2)
+
+[node name="Slot3" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/ModifierContainer/ModifierHBoxContainer" unique_id=1795390223]
+custom_minimum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer/ModifierContainer/ModifierHBoxContainer/Slot3" unique_id=951717634]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(-1, 3)
+
+[node name="DraftDiagnostic" type="RichTextLabel" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/SpellInfoView/ContentContainer" unique_id=207884064]
+unique_name_in_owner = true
+oversampling_with_scale = 2
+texture_filter = 2
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+theme_override_font_sizes/normal_font_size = 6
+fit_content = true
+
+[node name="PanelContainer" type="PanelContainer" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer" unique_id=276647944]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_ms0qc")
+theme_type_variation = &"PanelContainerDark"
+
+[node name="TabContainer" type="TabContainer" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/PanelContainer" unique_id=888135353]
+oversampling_with_scale = 2
+clip_contents = true
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+current_tab = 0
+tabs_position = 1
+tab_focus_mode = 0
+
+[node name="Spells" type="GridContainer" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/PanelContainer/TabContainer" unique_id=2123501793]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 24)
+layout_mode = 2
+mouse_filter = 0
+columns = 3
+metadata/_tab_index = 0
+metadata/_tab_name = "Spells"
+
+[node name="Modifiers" type="GridContainer" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/PanelContainer/TabContainer" unique_id=1043246075]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(64, 24)
+layout_mode = 2
+mouse_filter = 0
+columns = 3
+metadata/_tab_index = 1
+
+[node name="CraftButton" type="Button" parent="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer" unique_id=544431861]
+unique_name_in_owner = true
+oversampling_with_scale = 2
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+theme_override_font_sizes/font_size = 6
+text = "Craft"
+
+[node name="Equipped" type="MarginContainer" parent="SpellBuilderUIContainer/UIContainer" unique_id=198763535]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="EquippedContainer" type="VBoxContainer" parent="SpellBuilderUIContainer/UIContainer/Equipped" unique_id=2076074115]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Primary" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/Equipped/EquippedContainer" unique_id=1401638054]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/Equipped/EquippedContainer/Primary" unique_id=1872905401]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(4, -2)
+
+[node name="Secondary" type="NinePatchRect" parent="SpellBuilderUIContainer/UIContainer/Equipped/EquippedContainer" unique_id=298145541]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_luebr")
+region_rect = Rect2(0, 0, 9, 9)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="SpellBuilderUIContainer/UIContainer/Equipped/EquippedContainer/Secondary" unique_id=1229077765]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
+script = ExtResource("9_wrloo")
+slot_pos = Vector2i(4, -2)
+
+[node name="Control" type="Control" parent="SpellBuilderUIContainer/UIContainer/Equipped/EquippedContainer" unique_id=1951354148]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Close" type="Button" parent="SpellBuilderUIContainer/UIContainer/Equipped/EquippedContainer" unique_id=1968433305]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+theme = ExtResource("2_ms0qc")
+icon = ExtResource("5_0w2jl")
+icon_alignment = 1
+
+[connection signal="pressed" from="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer0/SpellHBoxContainer/Remove" to="SpellBuilderUIContainer" method="_remove_layer" binds= [0]]
+[connection signal="pressed" from="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer1/SpellHBoxContainer/Remove" to="SpellBuilderUIContainer" method="_remove_layer" binds= [1]]
+[connection signal="pressed" from="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer2/SpellHBoxContainer/Remove" to="SpellBuilderUIContainer" method="_remove_layer" binds= [2]]
+[connection signal="pressed" from="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer3/SpellHBoxContainer/Remove" to="SpellBuilderUIContainer" method="_remove_layer" binds= [3]]
+[connection signal="pressed" from="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/Layer4/SpellHBoxContainer/Remove" to="SpellBuilderUIContainer" method="_remove_layer" binds= [4]]
+[connection signal="pressed" from="SpellBuilderUIContainer/UIContainer/LayersContainer/Layers/LayersVBoxContainer/AddLayer" to="SpellBuilderUIContainer" method="_add_layer"]
+[connection signal="pressed" from="SpellBuilderUIContainer/UIContainer/SidePanel/SideContainer/CraftButton" to="SpellBuilderUIContainer" method="_craft"]
+[connection signal="pressed" from="SpellBuilderUIContainer/UIContainer/Equipped/EquippedContainer/Close" to="SpellBuilderUIContainer" method="close"]

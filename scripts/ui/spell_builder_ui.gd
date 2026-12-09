@@ -3,12 +3,19 @@ class_name SpellBuilderUI extends Control
 signal spell_built(spell: Spell)
 
 @export var inventory: PlayerInventory
+@export var primary_slot: DNDSlot
+@export var secondary_slot: DNDSlot
 
 const CONFLICT_COLOR := Color(1.0, 0.4, 0.4)
+const SELECTED_SLOT_COLOR := Color(1.0, 0.85, 0.6)
 const NO_SLOT := Vector2i(-1, -1)
 
 var _published: Spell
 var _sb: SpellBuilder
+var _equipment_overlay: Control
+var _paused_world := false
+var _editing_slot := PlayerInventory.SpellSlot.PRIMARY
+var _draft_dirty := false
 
 var _inventory_changes: Dictionary[int, int] = {}
 var _selected: ElementarySpellHolder
@@ -28,8 +35,12 @@ var _layers: Array[Control] = []
 func _ready() -> void:
 	if inventory == null:
 		inventory = get_node("/root/PlayerData")
-	
+
+	_connect_equipped_slot(primary_slot, PlayerInventory.SpellSlot.PRIMARY)
+	_connect_equipped_slot(secondary_slot, PlayerInventory.SpellSlot.SECONDARY)
 	for slot: DNDSlot in find_children("Icon", "TextureRect"):
+		if slot == primary_slot || slot == secondary_slot:
+			continue
 		if slot.slot_pos.x < 0:
 			_modifier_slots[slot.slot_pos.y] = slot
 		else:
@@ -44,24 +55,45 @@ func _ready() -> void:
 	for grid: GridContainer in [_spell_grid, _modifier_grid]:
 		grid.set_drag_forwarding(Callable(), _can_drop.bind(grid), _drop.bind(grid))
 	inventory.inventory_changed.connect(_refresh)
+	inventory.equipped_spell_changed.connect(_refresh_equipped_slots.unbind(2))
 	visibility_changed.connect(_sync)
 	tree_entered.connect(_sync, CONNECT_DEFERRED)
 	_sync()
 
 func open(spell: Spell = null) -> void:
 	_reset()
+	_equipment_overlay = null
+	_resume_world()
 	_published = spell
 	show()
 	if is_node_ready():
 		_sync()
 
+func open_equipment(overlay: Control) -> void:
+	if _equipment_overlay != overlay:
+		_reset()
+		_equipment_overlay = overlay
+	show()
+	overlay.show()
+	_sync()
+
 func close() -> void:
-	hide()
+	if _equipment_overlay != null:
+		_equipment_overlay.hide()
+	else:
+		hide()
 
 func _sync() -> void:
 	if !is_visible_in_tree():
 		_reset()
-	elif _sb == null:
+		_resume_world()
+		return
+	if _equipment_overlay != null && !get_tree().paused:
+		_paused_world = true
+		get_tree().paused = true
+	if _sb == null:
+		if _equipment_overlay != null:
+			_published = inventory.get_equipped_spell(_editing_slot)
 		_sb = SpellBuilder.new(_published)
 		if _sb.layer_count == 0:
 			_sb.add_layer()
@@ -69,6 +101,7 @@ func _sync() -> void:
 
 func _reset() -> void:
 	_sb = null
+	_draft_dirty = false
 	_selected = null
 	_selected_pos = NO_SLOT
 	_inspected = null
@@ -83,6 +116,42 @@ func _reset() -> void:
 
 func _exit_tree() -> void:
 	_reset()
+	_resume_world()
+
+func _resume_world() -> void:
+	if _paused_world:
+		_paused_world = false
+		get_tree().paused = false
+
+func _connect_equipped_slot(control: DNDSlot, slot: PlayerInventory.SpellSlot) -> void:
+	if control != null:
+		control.mouse_filter = Control.MOUSE_FILTER_STOP
+		control.gui_input.connect(_equipped_slot_input.bind(control, slot))
+
+func _equipped_slot_input(event: InputEvent, control: DNDSlot, slot: PlayerInventory.SpellSlot) -> void:
+	if !(event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_LEFT && event.pressed):
+		return
+	control.accept_event()
+	if _equipment_overlay == null || _draft_dirty || slot == _editing_slot:
+		return
+	_reset()
+	_editing_slot = slot
+	_sync()
+
+func _refresh_equipped_slots() -> void:
+	_update_equipped_slot(primary_slot, PlayerInventory.SpellSlot.PRIMARY)
+	_update_equipped_slot(secondary_slot, PlayerInventory.SpellSlot.SECONDARY)
+
+func _update_equipped_slot(control: DNDSlot, slot: PlayerInventory.SpellSlot) -> void:
+	if control == null:
+		return
+	var spell := inventory.get_equipped_spell(slot)
+	control.texture = spell.get_icon() if spell != null else null
+	var selected := _equipment_overlay != null && slot == _editing_slot
+	control.get_parent_control().self_modulate = SELECTED_SLOT_COLOR if selected else Color.WHITE
+	var locked := _equipment_overlay != null && _draft_dirty && !selected
+	control.tooltip_text = tr("Craft or close to switch spell slots.") if locked else ""
+	control.mouse_default_cursor_shape = Control.CURSOR_ARROW if locked else Control.CURSOR_POINTING_HAND
 
 func _connect_cell(cell: DNDItem, destination: Control) -> void:
 	cell.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -124,6 +193,7 @@ func _refresh() -> void:
 		_update_slot(_modifier_slots[index], modifier, index <= count)
 	%AddLayer.disabled = !_sb.can_add_layer()
 	_craft_button.disabled = !_sb.can_finalize()
+	_refresh_equipped_slots()
 	_refresh_errors()
 	_refresh_inventory()
 
@@ -202,10 +272,12 @@ func _grid_for(item: StaticItemData) -> GridContainer:
 
 func _add_layer() -> void:
 	if _sb.add_layer():
+		_draft_dirty = true
 		_refresh()
 
 func _move_layer(from: int, to: int) -> void:
 	if _sb.move_layer(from, to):
+		_draft_dirty = true
 		_refresh()
 
 func _layer_removal(layer: int) -> Transfer:
@@ -222,7 +294,10 @@ func _craft() -> void:
 	if _sb != null && _sb.can_finalize():
 		var spell := _sb.finalize()
 		_published = spell
+		_draft_dirty = false
 		_inventory_changes.clear()
+		if _equipment_overlay != null:
+			inventory.set_equipped_spell(_editing_slot, spell)
 		spell_built.emit(spell)
 
 func _can_drop(_at: Vector2, data: Variant, target: Control) -> bool:
@@ -238,6 +313,7 @@ func _apply(transfer: Transfer) -> void:
 	if !inventory.can_adjust_multiple(transfer.amounts):
 		return
 	transfer.operation.call()
+	_draft_dirty = true
 	if transfer.edits_selected_modifiers:
 		# SpellBuilder replaces the holder when its modifier list changes.
 		_selected = _sb.get_spells(_selected_pos.x)[_selected_pos.y]
@@ -292,7 +368,7 @@ func _spell_drop(drag: DNDItem.Drag, target: DNDSlot) -> Transfer:
 		if target.holder != null:
 			return Transfer.new(_sb.swap_spells.bind(from.x, from.y, to.x, to.y))
 		var index := to.y - 1 if from.x == to.x else to.y
-		if !_sb.can_move_spell(from.x, from.y, to.x, index):
+		if (from.x == to.x && from.y == index) || !_sb.can_move_spell(from.x, from.y, to.x, index):
 			return null
 		return Transfer.new(_sb.move_spell.bind(from.x, from.y, to.x, index))
 	var transfer: Transfer
@@ -314,7 +390,7 @@ func _modifier_drop(drag: DNDItem.Drag, target: DNDSlot) -> Transfer:
 	if drag.holder != null:
 		var from := (drag.source as DNDSlot).slot_pos.y
 		var to := mini(index, _selected.modifiers.size() - 1)
-		if !_sb.can_move_modifier(layer, spell, from, layer, spell, to):
+		if from == to || !_sb.can_move_modifier(layer, spell, from, layer, spell, to):
 			return null
 		transfer = Transfer.new(_sb.move_modifier.bind(layer, spell, from, layer, spell, to))
 	elif target.holder != null:
